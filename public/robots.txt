@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://aiedtech.forum/sitemap.xml
+Sitemap: https://aiedtech.org/sitemap.xml

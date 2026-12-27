@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 export const GET: APIRoute = async ({ site }) => {
-  const origin = (site?.toString() || 'https://aiedtech.forum').replace(/\/$/, '');
+  const origin = (site?.toString() || 'https://aiedtech.org').replace(/\/$/, '');
   const today = new Date().toISOString().slice(0, 10);
   const pubs = await getCollection('publications');
 

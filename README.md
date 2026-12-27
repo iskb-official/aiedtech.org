@@ -33,11 +33,12 @@ Adding a new paper automatically updates:
 
 ## Deployment (Free, Fast, Zero Database)
 
-### Option A: Cloudflare Pages (Recommended)
-1. Connect your GitHub repo in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
-2. Build command: `npm run build`
-3. Build output directory: `dist`
-4. Attach your custom domain (`aiedtech.forum`).
+### Option A: GitHub Pages (Active — Zero Nameserver Changes)
+Every push to `main` (including saves from **Pages CMS**) automatically triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), builds the Astro site into `dist/`, and deploys it to GitHub Pages with custom domain [`public/CNAME`](public/CNAME) (`aiedtech.org`).
+
+No DNS nameserver transfer is required — keep your domain registrar's nameservers and webmail/MX records untouched, and point only:
+- 4 `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- 1 `CNAME` record for `www`: `iskb-official.github.io`
 
 ### Option B: InfinityFree / Manual FTP
 Run `npm run build` and upload the contents of `dist/` into your host's `htdocs/` directory.

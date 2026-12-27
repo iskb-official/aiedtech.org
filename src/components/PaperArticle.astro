@@ -11,7 +11,7 @@ const { entry } = Astro.props;
 const p = entry.data;
 const { Content } = await render(entry);
 
-const pageUrl = `https://aiedtech.forum/${p.routeSection}/${p.slug}.html`;
+const pageUrl = `https://aiedtech.org/${p.routeSection}/${p.slug}.html`;
 const risType = p.category === 'conference' ? 'CONF' : 'JOUR';
 const yrMatch = String(p.date || p.year || '').match(/\d{4}/);
 const risLines = [
@@ -37,7 +37,7 @@ const jsonLd = {
   url: pageUrl,
   keywords: p.keywords,
   abstract: p.summary,
-  ...(p.pdf ? { encoding: { '@type': 'MediaObject', contentUrl: `https://aiedtech.forum/${p.pdf}`, encodingFormat: 'application/pdf' } } : {}),
+  ...(p.pdf ? { encoding: { '@type': 'MediaObject', contentUrl: `https://aiedtech.org/${p.pdf}`, encodingFormat: 'application/pdf' } } : {}),
 };
 
 function authorHref(name: string): string {
@@ -74,7 +74,7 @@ const cm = p.citationMeta;
     {cm?.publisher && <meta name="citation_publisher" content={cm.publisher} />}
     {cm?.issn && <meta name="citation_issn" content={cm.issn} />}
     {p.doi && <meta name="citation_doi" content={p.doi} />}
-    {p.pdf && <meta name="citation_pdf_url" content={`https://aiedtech.forum/${p.pdf}`} />}
+    {p.pdf && <meta name="citation_pdf_url" content={`https://aiedtech.org/${p.pdf}`} />}
     <meta name="citation_abstract_html_url" content={pageUrl} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
