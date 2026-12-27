@@ -1,0 +1,233 @@
+---
+import BrandMark from '../components/BrandMark.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  activeNav?: string;
+  base?: string;
+  lang?: string;
+  includeGraph?: boolean;
+  includeSandbox?: boolean;
+  includeProfilesCss?: boolean;
+  ogType?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'AIEDTech Research Forum advances Artificial Intelligence in Education (AIED) through Neuro-Symbolic AI, Explainable AI (XAI), Edge IoT diagnostics, Spiking Neural Networks, and real-time pedagogical tutor evaluation.',
+  canonical = '',
+  activeNav = '',
+  base = '',
+  lang = 'en',
+  includeGraph = false,
+  includeSandbox = false,
+  includeProfilesCss = false,
+  ogType = 'website',
+  ogImage = 'https://aiedtech.forum/images/aiedtech-logo.png',
+  noindex = false,
+} = Astro.props;
+
+const langZh = lang.startsWith('zh');
+const fontsUrl = langZh
+  ? 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap'
+  : 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+
+const navItems = langZh
+  ? [
+      { href: 'index.html', label: '首页', idx: '01', key: 'home' },
+      { href: 'about.html', label: '关于', idx: '02', key: 'about' },
+      { href: 'team.html', label: '团队', idx: '03', key: 'team' },
+      { href: 'publications.html', label: '研究', idx: '04', key: 'research' },
+      { href: 'profiles.html', label: '简历', idx: '05', key: 'profiles' },
+      { href: 'contact.html', label: '联系', idx: '06', key: 'contact' },
+    ]
+  : [
+      { href: 'index.html', label: 'Home', idx: '01', key: 'home' },
+      { href: 'about.html', label: 'About', idx: '02', key: 'about' },
+      { href: 'team.html', label: 'Team', idx: '03', key: 'team' },
+      { href: 'publications.html', label: 'Research', idx: '04', key: 'research' },
+      { href: 'profiles.html', label: 'Profiles', idx: '05', key: 'profiles' },
+      { href: 'contact.html', label: 'Contact', idx: '06', key: 'contact' },
+    ];
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <title>{title}</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>(function(){try{if(localStorage.getItem("aiedtech-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow" />}
+  <meta name="description" content={description} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  <meta property="og:site_name" content="AIEDTech Research Forum" />
+  <meta property="og:image" content={ogImage} />
+  <slot name="head" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href={fontsUrl} rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href={`${base}assets/css/lab-core.css`} />
+  <link rel="stylesheet" href={`${base}assets/css/lab-components.css`} />
+  <link rel="stylesheet" href={`${base}assets/css/lab-pages.css`} />
+  {includeProfilesCss && <link rel="stylesheet" href={`${base}assets/css/lab-profiles.css`} />}
+
+  <link rel="apple-touch-icon" sizes="180x180" href={`${base}apple-touch-icon.png`} />
+  <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32x32.png`} />
+  <link rel="icon" type="image/png" sizes="16x16" href={`${base}favicon-16x16.png`} />
+  <link rel="shortcut icon" href={`${base}favicon.ico`} />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="lab-header" role="banner">
+    <div class="lab-header-inner">
+      <a href={`${base}index.html`} class="lab-brand" aria-label="AIEDTech Research Forum Home">
+        <BrandMark />
+        <span class="lab-brand-text">
+          <span class="lab-brand-name">AIEDTech</span>
+          <span class="lab-brand-sub">{langZh ? '研究论坛 · CCNU' : 'Research Forum'}</span>
+        </span>
+      </a>
+
+      <nav class="lab-nav" aria-label="Primary Navigation">
+        <ul class="lab-nav-list">
+          {navItems.map((item) => (
+            <li>
+              <a href={`${base}${item.href}`} class={item.key === activeNav ? 'active' : ''}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="lab-header-tools">
+        <button type="button" id="nav-cmd-trigger" class="cmd-trigger-btn" aria-label="Search Archive (Command+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+          </svg>
+          <span class="cmd-trigger-label">{langZh ? '搜索' : 'Search'}</span>
+          <span class="cmd-trigger-kbd">⌘K</span>
+        </button>
+        <button type="button" id="nav-theme-toggle" class="theme-toggle-btn" aria-label="Toggle color theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span class="theme-btn-label">Dark</span>
+        </button>
+        <button type="button" class="hamburger-btn" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" id="mobile-menu" role="dialog" aria-label="Mobile Navigation">
+    <ul class="mobile-menu-list">
+      {navItems.map((item) => (
+        <li>
+          <a href={`${base}${item.href}`} data-index={item.idx} class={item.key === activeNav ? 'active' : ''}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="mobile-drawer-meta">
+      AIEDTech Research Forum<br />
+      Faculty of AI in Education · Central China Normal University<br />
+      Wuhan, Hubei, China · Est. 2023
+    </div>
+  </div>
+
+  <div class="lab-shell">
+    <main id="main" class="lab-main">
+      <div class="lab-container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="lab-footer" role="contentinfo">
+      <div class="lab-footer-inner">
+        <div class="lab-footer-grid">
+          <div>
+            <div class="footer-brand-row">
+              <BrandMark />
+              <span>AIEDTech Research Forum</span>
+            </div>
+            <p class="footer-summary">
+              An international academic research group advancing verifiable Neuro-Symbolic AI, Explainable AI, and Edge IoT diagnostics for STEM and engineering education.
+            </p>
+            <ul class="footer-socials">
+              <li><a href="https://github.com/iskb-official" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+              <li><a href="https://x.com/iskb_official" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a></li>
+              <li><a href="https://www.linkedin.com/in/iskb/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+              <li><a href="https://scholar.google.com/citations?user=vh29N4oAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Directory</h4>
+            <ul class="footer-links">
+              <li><a href={`${base}about.html`}>About &amp; Charter</a></li>
+              <li><a href={`${base}team.html`}>Research Team</a></li>
+              <li><a href={`${base}publications.html`}>Publications Index</a></li>
+              <li><a href={`${base}profiles.html`}>Profiles &amp; CVs</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Investigators</h4>
+            <ul class="footer-links">
+              <li><a href={`${base}shakib.html`}>Md Shakib Hasan</a></li>
+              <li><a href={`${base}bioshakib.html`}>Full Biography</a></li>
+              <li><a href={`${base}shakibcn.html`}>中文简历</a></li>
+              <li><a href={`${base}jabe.html`}>Mst Mosaddeka N. Jabe</a></li>
+              <li><a href={`${base}pirzado.html`}>Farman Ali Pirzado</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Academic Desk</h4>
+            <div class="footer-address">
+              <p><a href="mailto:shakib@mails.ccnu.edu.cn">shakib@mails.ccnu.edu.cn</a><br />
+              <a href="mailto:info@aiedtech.org">info@aiedtech.org</a></p>
+              <p>Faculty of Artificial Intelligence in Education<br />
+              Central China Normal University<br />
+              Wuhan, Hubei, China</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-footer-bottom">
+          <span>&copy; 2023–2026 AIEDTech Research Forum · Wuhan &amp; Nanchong</span>
+          <div class="footer-legal-links">
+            <a href={`${base}faqs.html`}>FAQs</a>
+            <span>·</span>
+            <a href={`${base}dmca.html`}>DMCA &amp; Copyright</a>
+            <span>·</span>
+            <a href={`${base}contact.html`}>Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script is:inline src={`${base}assets/js/lab-motion.js`} defer></script>
+  <script is:inline src={`${base}assets/js/lab-telemetry.js`} defer></script>
+  <script is:inline src={`${base}assets/js/lab-palette.js`} defer></script>
+  <script is:inline src={`${base}assets/js/lab-pdf-viewer.js`} defer></script>
+  {includeGraph && <script is:inline src={`${base}assets/js/lab-graph.js`} defer></script>}
+  {includeSandbox && <script is:inline src={`${base}assets/js/lab-sandbox.js`} defer></script>}
+  <slot name="scripts" />
+</body>
+</html>

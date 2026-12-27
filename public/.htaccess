@@ -1,0 +1,19 @@
+# BEGIN InfinityFree Managed Code
+# DO NOT EDIT - MANAGED BY THE MEMBERS AREA
+ErrorDocument 404 https://aiedtech.forum/404.html
+# END InfinityFree Managed Code
+
+# Disable directory browsing
+Options -Indexes
+
+# Block execution of any rogue PHP or server-side scripts uploaded by attackers
+<FilesMatch "\.(php|php5|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Protect sensitive dot-files and backup files from direct web access
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

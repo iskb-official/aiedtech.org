@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="AIEDTech Research Forum Monogram">
+  <!-- Minimalist AE geometric academic monogram inspired by the Nano Banana master mark -->
+  <path d="M16 74L39 26L59 74" stroke="currentColor" stroke-width="5.6" stroke-linejoin="miter" stroke-miterlimit="10"/>
+  <path d="M27.5 51H77" stroke="currentColor" stroke-width="5.4"/>
+  <path d="M59 74V26H82" stroke="currentColor" stroke-width="5.6" stroke-linejoin="miter"/>
+  <path d="M59 74H82" stroke="currentColor" stroke-width="5.6"/>
+  <circle cx="49" cy="29.5" r="4.6" fill="#B5402A"/>
+</svg>

@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const members = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const core = members.filter((m) => m.data.tier === 'core');
+---
+<BaseLayout
+  title="Team Profiles & CVs — AIEDTech Research Forum"
+  description="Directory of researcher profiles, curriculum vitae (CVs), academic identifiers (ORCID, Google Scholar), and downloadable PDF resumes for the AIEDTech Research Forum."
+  canonical="https://aiedtech.forum/profiles.html"
+  activeNav="profiles"
+>
+  <header class="page-masthead">
+    <div class="masthead-bar">
+      <span><span class="masthead-dot"></span><strong>PERSONNEL DIRECTORY &amp; CURRICULA VITAE</strong></span>
+      <span>AIEDTECH RESEARCH FORUM · WUHAN &amp; NANCHONG</span>
+    </div>
+    <div class="masthead-body-split">
+      <div>
+        <h1>Team Profiles &amp; CVs</h1>
+        <p>Directory of researcher curricula vitae, narrative biographies, ORCID identifiers, and downloadable PDF resumes maintained by the AIEDTech Research Forum.</p>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <a href="team.html" class="btn-secondary">Research Group Overview &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="lab-section reveal" aria-labelledby="directory-heading">
+    <div class="ed-section-head">
+      <div><span class="ed-kicker"><span class="roman">I.</span> Investigator Records</span><h2 id="directory-heading">Academic Profiles</h2></div>
+      <p class="ed-section-note">Full HTML curricula vitae, bilingual editions, and direct PDF downloads.</p>
+    </div>
+    <div class="profiles-grid">
+      {core.map(({ data: m }) => (
+        <article class="profile-dossier">
+          <div class="profile-head">
+            <a href={m.profileUrl} class="profile-photo">
+              {m.photo ? <img src={m.photo} alt={m.name} /> : <div class="monogram-portrait">{m.monogram}</div>}
+            </a>
+            <div class="profile-meta">
+              <span class="profile-tag">{m.role}</span>
+              <h3><a href={m.profileUrl}>{m.name}</a></h3>
+              <div class="profile-affil">{m.institution}</div>
+              <div class="profile-badges">
+                {m.orcid && <a href={m.orcid} target="_blank" rel="noopener noreferrer" class="badge-chip">ORCID</a>}
+                {m.scholar && <a href={m.scholar} target="_blank" rel="noopener noreferrer" class="badge-chip">Scholar</a>}
+                {m.badges.map((b) => <span class="badge-chip">{b}</span>)}
+              </div>
+            </div>
+          </div>
+          <div class="profile-body">
+            <div>
+              <p class="profile-summary">{m.summary}</p>
+              <div class="profile-specs">
+                <strong>Program:</strong> {m.program}<br />
+                {m.email && <><strong>Email:</strong> {m.email}</>}
+              </div>
+            </div>
+            <div class="profile-actions">
+              <a href={m.profileUrl} class="ed-action-btn primary-action">View CV</a>
+              {m.bioUrl && <a href={m.bioUrl} class="ed-action-btn">Biography</a>}
+              {m.zhUrl && <a href={m.zhUrl} class="ed-action-btn">中文简历</a>}
+              {!m.bioUrl && m.cvPdf && <a href={m.cvPdf} target="_blank" rel="noopener noreferrer" class="ed-action-btn">PDF CV</a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="lab-section reveal" aria-labelledby="downloads-heading">
+    <div class="ed-section-head">
+      <div><span class="ed-kicker"><span class="roman">II.</span> Document Repository</span><h2 id="downloads-heading">Curriculum Vitae PDF Archive</h2></div>
+      <p class="ed-section-note">Formatted PDF resumes maintained in the repository. Click any file to preview inline.</p>
+    </div>
+    <div class="cv-archive-table">
+      <div class="cv-archive-row header-row">
+        <div class="cv-archive-cell">Researcher</div>
+        <div class="cv-archive-cell">Affiliation</div>
+        <div class="cv-archive-cell">Language</div>
+        <div class="cv-archive-cell">Document</div>
+      </div>
+      {members.map(({ data: m }) => (
+        <>
+          {m.cvPdf && (
+            <div class="cv-archive-row">
+              <div class="cv-archive-cell"><strong>{m.name}</strong></div>
+              <div class="cv-archive-cell">{m.institution}</div>
+              <div class="cv-archive-cell mono-cell">English (PDF)</div>
+              <div class="cv-archive-cell"><a href={m.cvPdf} target="_blank" rel="noopener noreferrer">{m.cvPdf}</a></div>
+            </div>
+          )}
+          {m.cvZhPdf && (
+            <div class="cv-archive-row">
+              <div class="cv-archive-cell"><strong>{m.altName}（{m.name}）</strong></div>
+              <div class="cv-archive-cell">华中师范大学</div>
+              <div class="cv-archive-cell mono-cell">中文 / Chinese (PDF)</div>
+              <div class="cv-archive-cell"><a href={m.cvZhPdf} target="_blank" rel="noopener noreferrer">{m.cvZhPdf}</a></div>
+            </div>
+          )}
+        </>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

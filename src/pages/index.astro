@@ -1,0 +1,336 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationPlate from '../components/PublicationPlate.astro';
+
+const allPubs = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const allMilestones = (await getCollection('milestones')).sort((a, b) => a.data.order - b.data.order);
+
+const heroPaper = allPubs.find((p) => p.data.featuredHero) || allPubs[0];
+const showcasePapers = allPubs.filter((p) => p.data.featuredShowcase).slice(0, 3);
+
+function pubUrl(p: typeof allPubs[number]['data']): string {
+  return p.routeSection === 'external' ? p.publisherUrl : `${p.routeSection}/${p.slug}.html`;
+}
+
+const feedItems = [
+  ...allPubs
+    .filter((p) => Boolean(p.data.feedCategory))
+    .map((p) => ({
+      cat: p.data.feedCategory,
+      tag: p.data.venueTag || p.data.statusLabel,
+      date: p.data.year,
+      title: p.data.title,
+      summary: p.data.summary,
+      url: pubUrl(p.data),
+      external: p.data.routeSection === 'external',
+    })),
+  ...allMilestones.map((m) => ({
+    cat: 'milestone',
+    tag: m.data.tag,
+    date: m.data.date,
+    title: m.data.title,
+    summary: m.data.summary,
+    url: m.data.url,
+    external: m.data.external,
+  })),
+];
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ResearchOrganization',
+  name: 'AIEDTech Research Forum',
+  alternateName: 'Artificial Intelligence in Education & Technology Forum',
+  url: 'https://aiedtech.forum',
+  logo: 'https://aiedtech.forum/images/aiedtech-logo.png',
+  address: { '@type': 'PostalAddress', addressLocality: 'Wuhan', addressRegion: 'Hubei', addressCountry: 'China' },
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Central China Normal University', sameAs: 'https://en.ccnu.edu.cn/' },
+  description: 'An international academic research group specializing in Neuro-Symbolic AI, Explainable AI (XAI), Edge IoT Computing, Real-Time Pedagogical Evaluation, and Multimodal Semantic Grounding for Engineering and STEM Education.',
+  member: [
+    { '@type': 'Person', name: 'Md Shakib Hasan', url: 'https://aiedtech.forum/shakib.html', jobTitle: 'Lead Researcher' },
+    { '@type': 'Person', name: 'Mst Mosaddeka Naher Jabe', url: 'https://aiedtech.forum/jabe.html' },
+    { '@type': 'Person', name: 'Awais Ahmed' },
+    { '@type': 'Person', name: 'Farman Ali Pirzado', url: 'https://aiedtech.forum/pirzado.html' },
+  ],
+};
+---
+<BaseLayout
+  title="AIEDTech Research Forum | Neuro-Symbolic AI, Edge IoT & Educational Technology"
+  canonical="https://aiedtech.forum/"
+  activeNav="home"
+  includeGraph={true}
+  includeSandbox={true}
+>
+  <Fragment slot="head">
+    <meta name="keywords" content="AIED, Artificial Intelligence in Education, Neuro-Symbolic AI, Explainable AI, XAI, Edge AI, Pedagogical Evaluation, MRBench, Neuromorphic Engineering, Spiking Neural Networks, NSDT, StrucIn-X, AIEDTech Research Forum" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+  </Fragment>
+
+  <!-- I. Monograph Hero + Interactive Neuro-Symbolic Schematic -->
+  <section class="lab-section" aria-label="Laboratory Overview">
+    <div class="hero-monograph">
+      <div class="masthead-bar">
+        <span><span class="masthead-dot"></span><strong>AIEDTECH RESEARCH FORUM</strong> · EST. 2023</span>
+        <span>WUHAN &amp; NANCHONG · NEURO-SYMBOLIC AI &amp; EDGE IOT</span>
+      </div>
+
+      <div class="hero-split">
+        <div class="hero-main-col">
+          <div>
+            <span class="hero-eyebrow">Precision Academic Laboratory</span>
+            <h1>Verifiable &amp; Interpretable Intelligence for <em>Engineering Education</em></h1>
+            <p class="hero-lead">
+              Bridging formal symbolic verification, edge IoT sensing, and learning-science taxonomies to build accountable educational systems.
+            </p>
+            <p class="hero-body">
+              The <strong>AIEDTech Research Forum</strong> is an international academic research group anchored at Central China Normal University and China West Normal University. Rather than deploying opaque black-box language models into classrooms, we engineer deterministic, taxonomy-grounded, and low-latency architectures—from sub-120&nbsp;ms AI tutor auditors to Z3 Theorem Prover reasoning guardrails and sensor-instrumented smart laboratory assistants.
+            </p>
+          </div>
+          <div class="hero-cta-row">
+            <a href="publications.html" class="btn-primary">Publications Index &rarr;</a>
+            <a href="#lab-knowledge-explorer" class="btn-secondary">Explore Research Graph</a>
+            <a href="team.html" class="btn-secondary">Research Group</a>
+          </div>
+        </div>
+
+        <aside class="hero-side-col" aria-label="Verification Architecture and Research Axes">
+          <div class="hero-schematic-card">
+            <div class="hero-schematic-head">
+              <span>Fig. 00 · Verification Loop</span>
+              <span>Hover or click stage</span>
+            </div>
+            <svg id="hero-schematic-svg" viewBox="0 0 360 156" class="hero-schematic-svg" role="img" aria-label="Interactive Neuro-Symbolic Verification Loop">
+              <path d="M 88 42 L 106 42" class="hs-flow" />
+              <path d="M 184 42 L 202 42" class="hs-flow" />
+              <path d="M 280 42 L 298 42" class="hs-flow" />
+              <path d="M 326 68 L 326 112 L 48 112 L 48 70" class="hs-flow" style="stroke-opacity:0.45;" />
+              <g class="hs-node active" data-stage="neural" tabindex="0" role="button">
+                <rect x="8" y="16" width="80" height="52" rx="2" />
+                <text x="48" y="38" text-anchor="middle">NEURAL</text>
+                <text x="48" y="52" text-anchor="middle" class="hs-sub">Proposal</text>
+              </g>
+              <g class="hs-node" data-stage="stg" tabindex="0" role="button">
+                <rect x="106" y="16" width="78" height="52" rx="2" />
+                <text x="145" y="38" text-anchor="middle">STG</text>
+                <text x="145" y="52" text-anchor="middle" class="hs-sub">Graph Map</text>
+              </g>
+              <g class="hs-node" data-stage="z3" tabindex="0" role="button">
+                <rect x="202" y="16" width="78" height="52" rx="2" />
+                <text x="241" y="38" text-anchor="middle">Z3 SMT</text>
+                <text x="241" y="52" text-anchor="middle" class="hs-sub">Guardrail</text>
+              </g>
+              <g class="hs-node" data-stage="scaffold" tabindex="0" role="button">
+                <rect x="298" y="16" width="54" height="52" rx="2" />
+                <text x="325" y="38" text-anchor="middle">HINT</text>
+                <text x="325" y="52" text-anchor="middle" class="hs-sub">116 ms</text>
+              </g>
+              <text x="186" y="132" text-anchor="middle" style="font-family:var(--mono); font-size:8px; fill:var(--muted); letter-spacing:0.06em;">CLOSED-LOOP PEDAGOGICAL FEEDBACK · ZERO CLOUD LEAK</text>
+            </svg>
+            <div class="hero-schematic-caption" id="hero-schematic-caption">
+              <strong>01 / NEURAL PROPOSAL:</strong> Candidate reasoning step, sensor trace, or tutor utterance generated by LLM, 1D-CNN, or Spiking Neural Network.
+            </div>
+          </div>
+
+          <div class="hero-index-list">
+            <div class="hero-index-row">
+              <span class="hero-index-num">i.</span>
+              <div><h3>Pedagogy-in-the-Loop Evaluation</h3><p>Sub-120&nbsp;ms edge classifiers auditing AI tutors on MRBench dimensions.</p></div>
+            </div>
+            <div class="hero-index-row">
+              <span class="hero-index-num">ii.</span>
+              <div><h3>Neuro-Symbolic Guardrails</h3><p>Z3 SMT verification catching causally unfaithful LLM derivations.</p></div>
+            </div>
+            <div class="hero-index-row">
+              <span class="hero-index-num">iii.</span>
+              <div><h3>Edge IoT &amp; Neuromorphic Labs</h3><p>Sensor fusion, Spiking NNs, and DID-anchored affective analytics.</p></div>
+            </div>
+          </div>
+
+          <div class="hero-affil-note">
+            <strong>Academic Hub:</strong> Faculty of AI in Education, Central China Normal University (CCNU) &amp; China West Normal University (CWNU).
+          </div>
+        </aside>
+      </div>
+
+      <div class="benchmark-bar">
+        <div class="bench-cell"><div class="bench-num"><span class="counter" data-target="92">92</span>+</div><div class="bench-desc">Neuro-symbolic educational frameworks synthesized via PRISMA 2020</div></div>
+        <div class="bench-cell"><div class="bench-num"><span class="counter" data-target="116">116</span><span>&nbsp;ms</span></div><div class="bench-desc">Mean edge inference latency for real-time AI tutor auditing</div></div>
+        <div class="bench-cell"><div class="bench-num"><span class="counter" data-target="93">93</span><span>.3%</span></div><div class="bench-desc">Diagnostic accuracy on Adaptive Lab Mentor IoT telemetry</div></div>
+        <div class="bench-cell"><div class="bench-num">&kappa;&nbsp;=&nbsp;<span>1.00</span></div><div class="bench-desc">Inter-coder reliability across comparative AI policy dimensions</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- II. Interactive Research Knowledge Graph & Blueprint Explorer -->
+  <section class="lab-section reveal" aria-labelledby="kg-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">I.</span> Interactive Explorer</span>
+        <h2 id="kg-heading">Research Knowledge Graph &amp; Architecture Blueprints</h2>
+      </div>
+      <p class="ed-section-note">Inspect how our core frameworks, peer-reviewed papers, and formal methods connect — or toggle to step-by-step pipeline blueprints.</p>
+    </div>
+    <div id="lab-knowledge-explorer"></div>
+  </section>
+
+  <!-- III. Chronicle & Dispatches -->
+  <section class="lab-section reveal" aria-labelledby="news-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">II.</span> Chronicle &amp; Dispatches</span>
+        <h2 id="news-heading">Lab News &amp; Recent Publications</h2>
+      </div>
+      <div class="news-controls" role="tablist" aria-label="Filter laboratory updates">
+        <button type="button" class="tab-btn active" data-filter="all">All ({feedItems.length})</button>
+        <button type="button" class="tab-btn" data-filter="conference">Conferences</button>
+        <button type="button" class="tab-btn" data-filter="journal">Journals &amp; SLRs</button>
+        <button type="button" class="tab-btn" data-filter="milestone">Milestones</button>
+      </div>
+    </div>
+
+    <div class="dispatch-grid">
+      <article class="dispatch-lead">
+        <div>
+          <div class="dispatch-meta-line">
+            <span>Latest Publication</span>
+            <span>·</span>
+            <span>{heroPaper.data.year}</span>
+            <span>·</span>
+            <span>{heroPaper.data.statusLabel}</span>
+          </div>
+          <h3>{heroPaper.data.title}</h3>
+          <p class="dispatch-authors">{heroPaper.data.authors.join(', ')}</p>
+          <p class="dispatch-venue">Published in <em>{heroPaper.data.venue}</em></p>
+          {heroPaper.data.doi && (
+            <div class="doi-chip">
+              DOI: <a href={`https://doi.org/${heroPaper.data.doi}`} target="_blank" rel="noopener noreferrer">{heroPaper.data.doi}</a>
+            </div>
+          )}
+          <p class="dispatch-abstract">{heroPaper.data.summary}</p>
+        </div>
+        <div class="dispatch-actions">
+          <a href={pubUrl(heroPaper.data)} class="btn-primary">Read Abstract &amp; Citation</a>
+          {heroPaper.data.doi && (
+            <a href={`https://doi.org/${heroPaper.data.doi}`} target="_blank" rel="noopener noreferrer" class="btn-secondary">IEEE Xplore / DOI</a>
+          )}
+        </div>
+      </article>
+
+      <div class="dispatch-log" id="news-feed-list">
+        {feedItems.map((item) =>
+          item.url ? (
+            <a href={item.url} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} class="log-row" data-category={item.cat}>
+              <div class="log-top"><span class="log-tag">{item.tag}</span><span>{item.date}</span></div>
+              <h4>{item.title}</h4>
+              <p>{item.summary}</p>
+            </a>
+          ) : (
+            <div class="log-row" data-category={item.cat}>
+              <div class="log-top"><span class="log-tag">{item.tag}</span><span>{item.date}</span></div>
+              <h4>{item.title}</h4>
+              <p>{item.summary}</p>
+            </div>
+          )
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- IV. Core Research Programs -->
+  <section class="lab-section reveal" aria-labelledby="themes-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">III.</span> Research Program</span>
+        <h2 id="themes-heading">Four Core Inquiry Axes</h2>
+      </div>
+      <p class="ed-section-note">Interconnected tracks spanning formal logic, low-power hardware inference, and empirical learning sciences.</p>
+    </div>
+
+    <div class="program-grid">
+      <article class="program-cell">
+        <div><div class="program-roman">I.</div><h3>Neuromorphic &amp; Edge Engineering</h3><p>Leaky Integrate-and-Fire Spiking Neural Networks and lightweight gradient-boosted ensembles for sub-second, event-driven inference on constrained hardware.</p></div>
+        <div class="program-keywords">SNNs · XGBoost · Edge Latency</div>
+      </article>
+      <article class="program-cell">
+        <div><div class="program-roman">II.</div><h3>Neuro-Symbolic Verification</h3><p>Hybrid loops coupling neural language generation with First-Order Logic and Z3 Theorem Provers to guarantee causally faithful mathematical reasoning.</p></div>
+        <div class="program-keywords">Z3 Solver · NSDT · CoT Faithfulness</div>
+      </article>
+      <article class="program-cell">
+        <div><div class="program-roman">III.</div><h3>Multimodal Sensor Grounding</h3><p>Real-time electrical telemetry, physical sensor streams, and structural primitives mapped into State-Transform Graphs to diagnose atomic skill failures.</p></div>
+        <div class="program-keywords">1D-CNN · IoT Telemetry · StrucIn-X</div>
+      </article>
+      <article class="program-cell">
+        <div><div class="program-roman">IV.</div><h3>Explainable AI &amp; Policy</h3><p>SHAP-inspectable expert systems grounded in pedagogical taxonomies alongside comparative international AI governance analyses.</p></div>
+        <div class="program-keywords">MRBench · SHAP · Governance</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- V. Featured Publications -->
+  <section class="lab-section reveal" aria-labelledby="featured-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">IV.</span> Selected Works</span>
+        <h2 id="featured-heading">Featured Publications &amp; Systems</h2>
+      </div>
+      <a href="publications.html" class="btn-secondary">Complete Bibliography &rarr;</a>
+    </div>
+
+    <div class="pub-showcase-grid">
+      {showcasePapers.map((p) => (
+        <article class="pub-editorial-card">
+          <a href={pubUrl(p.data)} style="display:block;">
+            <PublicationPlate id={p.data.id} venueTag={p.data.venueTag} year={p.data.year} statusLabel={p.data.statusLabel} />
+          </a>
+          <div class="pub-body">
+            <div>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.summary}</p>
+            </div>
+            <div class="pub-link-row">
+              <span>{p.data.doi ? `DOI: ${p.data.doi}` : p.data.statusLabel}</span>
+              <a href={pubUrl(p.data)}>Read Paper &rarr;</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- VI. Live Methodological Sandboxes (mounted via lab-sandbox.js) -->
+  <div id="lab-sandbox-mount"></div>
+
+  <!-- VII. Laboratory Mandate -->
+  <section class="lab-section reveal" aria-labelledby="mandate-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">VI.</span> Laboratory Mandate</span>
+        <h2 id="mandate-heading">Trustworthy Infrastructure for Accountable Classrooms</h2>
+      </div>
+      <p class="ed-section-note">Reproducible computational stack engineered for local edge deployment and student privacy.</p>
+    </div>
+
+    <div class="manifesto-grid">
+      <div class="manifesto-block">
+        <h3>From Black-Box LLMs to Pedagogical Accountability</h3>
+        <p>High final-answer accuracy alone does not constitute good teaching. Generative models frequently bypass step-by-step scaffolding, miss subtle misconceptions, or rely on expensive cloud-hosted LLM judges. Our laboratory builds deterministic, taxonomy-aligned systems—such as <strong>Pedagogy-in-the-Loop</strong> and <strong>StrucIn-X</strong>—that audit tutoring interactions locally and transparently.</p>
+      </div>
+      <div class="manifesto-block">
+        <h3>Cyber-Physical Classrooms &amp; Privacy-First Edge AI</h3>
+        <p>Real-world STEM laboratories operate under tight latency, bandwidth, and student-data governance constraints. By fusing IoT hardware sensing, Spiking Neural Networks, and blockchain-backed decentralized identity, our frameworks support hands-on instruction without transmitting raw student records to external cloud APIs.</p>
+      </div>
+    </div>
+
+    <div class="spec-table">
+      <div class="spec-item"><h4><i class="fab fa-python"></i> Python &amp; Streamlit</h4><p>Interactive evaluation toolkits &amp; decision apps</p></div>
+      <div class="spec-item"><h4><i class="fas fa-project-diagram"></i> XGBoost &amp; SHAP</h4><p>Interpretable pedagogical classifiers</p></div>
+      <div class="spec-item"><h4><i class="fas fa-brain"></i> Spiking Neural Nets</h4><p>Neuromorphic edge fault diagnostics</p></div>
+      <div class="spec-item"><h4><i class="fas fa-microchip"></i> IoT Edge Nodes</h4><p>Raspberry Pi &amp; Jetson sensor telemetry</p></div>
+      <div class="spec-item"><h4><i class="fas fa-check-double"></i> Z3 SMT Solver</h4><p>Causal-ordering reasoning guardrails</p></div>
+      <div class="spec-item"><h4><i class="fas fa-code-branch"></i> LLMs &amp; CoT Auditing</h4><p>Step-level tutor benchmarking</p></div>
+      <div class="spec-item"><h4><i class="fas fa-link"></i> Blockchain DID</h4><p>Privacy-preserving affective analytics</p></div>
+      <div class="spec-item"><h4><i class="fas fa-balance-scale"></i> AI Governance</h4><p>Comparative educational policy rubrics</p></div>
+    </div>
+  </section>
+</BaseLayout>

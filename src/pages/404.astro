@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="404 — Record Not Found | AIEDTech Research Forum"
+  noindex={true}
+>
+  <Fragment set:html={"<section class=\"page-masthead\" aria-labelledby=\"err-heading\">\n                    <div class=\"masthead-bar\">\n                        <span><span class=\"masthead-dot\"></span><strong>HTTP 404 \u00b7 ARCHIVAL RECORD NOT FOUND</strong></span>\n                        <span>AIEDTECH RESEARCH FORUM \u00b7 WUHAN, CHINA</span>\n                    </div>\n                    <div class=\"err-split\">\n                        <div class=\"err-main\">\n                            <div class=\"err-code\">4<span>0</span>4</div>\n                            <h1 id=\"err-heading\">The requested document or endpoint does not exist.</h1>\n                            <p style=\"font-size:1rem; line-height:1.75; color:var(--ink-soft); max-width:56ch;\">\n                                The URL you followed may have moved or been retired. Use the verified directory on the right or press <strong>\u2318K / Ctrl+K</strong> to search publications, DOIs, and researcher profiles.\n                            </p>\n                            <div class=\"err-path-box\" id=\"requested-path-display\">ENDPOINT: /unknown</div>\n                            <div class=\"err-actions\">\n                                <a href=\"index.html\" class=\"btn-primary\">Return to Home</a>\n                                <a href=\"publications.html\" class=\"btn-secondary\">Browse Publications</a>\n                                <button type=\"button\" class=\"btn-secondary\" id=\"btn-open-palette-404\">Search Archive (\u2318K)</button>\n                            </div>\n                        </div>\n                        <aside class=\"err-rail\" aria-label=\"Verified Endpoints\">\n                            <span class=\"sec-kicker\">Verified Endpoints</span>\n                            <ul class=\"index-links\">\n                                <li><a href=\"index.html\">Home &amp; Latest Dispatches <span>/index.html</span></a></li>\n                                <li><a href=\"publications.html\">Complete Publications Index <span>/publications.html</span></a></li>\n                                <li><a href=\"about.html\">About AIEDTech Forum <span>/about.html</span></a></li>\n                                <li><a href=\"team.html\">Research Team &amp; Collaborators <span>/team.html</span></a></li>\n                                <li><a href=\"shakib.html\">Md Shakib Hasan (CV) <span>/shakib.html</span></a></li>\n                                <li><a href=\"contact.html\">Contact &amp; Collaboration <span>/contact.html</span></a></li>\n                            </ul>\n                        </aside>\n                    </div>\n                </section>"} />
+  <script is:inline slot="scripts">
+    (function () {
+      var box = document.getElementById('requested-path-display');
+      if (box) box.textContent = 'REQUESTED ENDPOINT: ' + window.location.pathname;
+      var b = document.getElementById('btn-open-palette-404');
+      if (b) b.addEventListener('click', function () { if (window.openLabPalette) window.openLabPalette(); });
+    })();
+  </script>
+</BaseLayout>

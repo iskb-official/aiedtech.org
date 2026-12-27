@@ -1,0 +1,27 @@
+---
+id: "pirzado"
+name: "Farman Ali Pirzado"
+altName: ""
+tier: "collaborator"
+order: 3
+role: "Ph.D. Student & Collaborator"
+institution: "Tecnológico de Monterrey, Mexico"
+program: "Ph.D. in Educational Technology"
+location: "Monterrey, Nuevo León, Mexico"
+email: ""
+orcid: ""
+scholar: "https://scholar.google.com/citations?user=cx-uxf8AAAAJ&hl=en"
+github: ""
+linkedin: "https://www.linkedin.com/in/farman-pirzado-80243924a"
+badges: []
+photo: ""
+monogram: "FP"
+monogramStyle: ""
+focusAreas: "Sensors 2025 (ALM) · JKSU-CIS 2026 (Emotion AI) · IEEE TLT Manuscript"
+profileUrl: "pirzado.html"
+bioUrl: ""
+zhUrl: ""
+cvPdf: "assets/Pirzado.pdf"
+cvZhPdf: ""
+summary: "Ph.D. researcher in Educational Technology focusing on GenAI in Computing Education, Human-AI Collaboration, and Computational Thinking. Former Research Fellow at the University of Houston."
+---

@@ -1,0 +1,142 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const members = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const core = members.filter((m) => m.data.tier === 'core');
+const collabs = members.filter((m) => m.data.tier === 'collaborator');
+---
+<BaseLayout
+  title="Research Team & Collaborators — AIEDTech Research Forum"
+  description="Meet the researchers, graduate students, and academic collaborators behind the AIEDTech Research Forum at Central China Normal University and China West Normal University."
+  canonical="https://aiedtech.forum/team.html"
+  activeNav="team"
+>
+  <header class="page-masthead">
+    <div class="masthead-bar">
+      <span><span class="masthead-dot"></span><strong>RESEARCH PERSONNEL &amp; AFFILIATIONS</strong></span>
+      <span>CENTRAL CHINA NORMAL UNIVERSITY · CHINA WEST NORMAL UNIVERSITY</span>
+    </div>
+    <div class="masthead-intro">
+      <h1>Research Team &amp; Collaborators</h1>
+      <p>An interdisciplinary academic research group uniting computer technology, electronic information engineering, and learning sciences to develop transparent, verifiable, and edge-deployable educational intelligence.</p>
+    </div>
+    <div class="identity-split">
+      <div class="identity-pane">
+        <div class="identity-code">I. Collective Identity</div>
+        <h2>Who We Are</h2>
+        <p>The <strong>AIEDTech Research Forum</strong> is a collaborative academic group anchored at the Faculty of Artificial Intelligence in Education at Central China Normal University (CCNU) in Wuhan, working closely with China West Normal University (CWNU) and international co-authors.</p>
+      </div>
+      <div class="identity-pane">
+        <div class="identity-code">II. Research Mandate</div>
+        <h2>Mission &amp; Vision</h2>
+        <p>We engineer intelligent, transparent, and adaptive learning environments supported by neuro-symbolic verification and edge computing — delivering real-time pedagogical guidance that diagnoses atomic student misconceptions while safeguarding privacy.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="lab-section reveal" aria-labelledby="members-heading">
+    <div class="ed-section-head">
+      <div><span class="ed-kicker"><span class="roman">I.</span> Core Investigators</span><h2 id="members-heading">Primary Lab Members</h2></div>
+      <p class="ed-section-note">Select a dossier to view full curriculum vitae, publication records, or biographical notes.</p>
+    </div>
+    <div class="dossier-grid">
+      {core.map(({ data: m }) => (
+        <article class="dossier-card">
+          <div class="dossier-top">
+            <a href={m.profileUrl || undefined} class="dossier-portrait">
+              {m.photo ? <img src={m.photo} alt={m.name} /> : <div class="monogram-portrait" style={m.monogramStyle}>{m.monogram}</div>}
+            </a>
+            <div class="dossier-header">
+              <span class="dossier-role">{m.role}</span>
+              <h3>{m.profileUrl ? <a href={m.profileUrl}>{m.name}</a> : m.name}</h3>
+              <div class="dossier-inst">{m.institution}</div>
+              <div class="dossier-ids">
+                {m.orcid && <a href={m.orcid} target="_blank" rel="noopener noreferrer" class="id-chip">ORCID</a>}
+                {m.scholar && <a href={m.scholar} target="_blank" rel="noopener noreferrer" class="id-chip">Scholar</a>}
+                {m.linkedin && <a href={m.linkedin} target="_blank" rel="noopener noreferrer" class="id-chip">LinkedIn</a>}
+                {m.badges.map((b) => <span class="id-chip">{b}</span>)}
+              </div>
+            </div>
+          </div>
+          <div class="dossier-body">
+            <div>
+              <p class="dossier-bio">{m.summary}</p>
+              <div class="dossier-focus"><strong>Focus Areas:</strong> {m.focusAreas}</div>
+            </div>
+            <div class="dossier-actions">
+              {m.profileUrl && <a href={m.profileUrl} class="ed-action-btn primary-action">View CV</a>}
+              {m.bioUrl && <a href={m.bioUrl} class="ed-action-btn">Biography</a>}
+              {m.zhUrl && <a href={m.zhUrl} class="ed-action-btn">中文简历</a>}
+              {!m.bioUrl && m.cvPdf && <a href={m.cvPdf} target="_blank" rel="noopener noreferrer" class="ed-action-btn">Download PDF</a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="lab-section reveal" aria-labelledby="collab-members-heading">
+    <div class="ed-section-head">
+      <div><span class="ed-kicker"><span class="roman">II.</span> International Collaborators</span><h2 id="collab-members-heading">Associated Scholars</h2></div>
+      <p class="ed-section-note">Cross-institutional co-authors collaborating on peer-reviewed journal and IEEE publications.</p>
+    </div>
+    <div class="dossier-grid">
+      {collabs.map(({ data: m }) => (
+        <article class="dossier-card">
+          <div class="dossier-top">
+            {m.profileUrl ? (
+              <a href={m.profileUrl} class="dossier-portrait">
+                {m.photo ? <img src={m.photo} alt={m.name} /> : <div class="monogram-portrait" style={m.monogramStyle}>{m.monogram}</div>}
+              </a>
+            ) : (
+              <div class="dossier-portrait">
+                {m.photo ? <img src={m.photo} alt={m.name} /> : <div class="monogram-portrait" style={m.monogramStyle}>{m.monogram}</div>}
+              </div>
+            )}
+            <div class="dossier-header">
+              <span class="dossier-role">{m.role}</span>
+              <h3>{m.profileUrl ? <a href={m.profileUrl}>{m.name}</a> : m.name}</h3>
+              <div class="dossier-inst">{m.institution}</div>
+              <div class="dossier-ids">
+                {m.scholar && <a href={m.scholar} target="_blank" rel="noopener noreferrer" class="id-chip">Scholar</a>}
+                {m.linkedin && <a href={m.linkedin} target="_blank" rel="noopener noreferrer" class="id-chip">LinkedIn</a>}
+                {m.badges.map((b) => <span class="id-chip">{b}</span>)}
+              </div>
+            </div>
+          </div>
+          <div class="dossier-body">
+            <div>
+              <p class="dossier-bio">{m.summary}</p>
+              <div class="dossier-focus"><strong>Joint Works:</strong> {m.focusAreas}</div>
+            </div>
+            <div class="dossier-actions">
+              {m.profileUrl && <a href={m.profileUrl} class="ed-action-btn primary-action">View Profile</a>}
+              {m.cvPdf && <a href={m.cvPdf} target="_blank" rel="noopener noreferrer" class={`ed-action-btn ${!m.profileUrl ? 'primary-action' : ''}`}>CV (PDF)</a>}
+              {!m.profileUrl && <a href="publications.html" class="ed-action-btn">Joint Papers</a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="lab-section reveal" aria-labelledby="collab-heading">
+    <div class="ed-section-head">
+      <div><span class="ed-kicker"><span class="roman">III.</span> Academic Ecosystem</span><h2 id="collab-heading">Collaborations &amp; Networks</h2></div>
+      <p class="ed-section-note">Institutional partnerships, student research societies, and international scholarly forums.</p>
+    </div>
+    <div class="network-matrix">
+      <div class="network-main">
+        <h3>ICAN Research Student Community &amp; Global Forums</h3>
+        <p>Our team actively participates in <strong>ICAN</strong>, an academic society for research students at Central China Normal University, fostering cross-disciplinary peer exchange between theoretical AI models and practical classroom engineering.</p>
+        <p>Beyond our home campuses, we collaborate with international co-authors across computer science, electronic engineering, and educational policy, presenting findings at IEEE and international venues including IEIR, EIEAI, and ISCTT.</p>
+      </div>
+      <div class="network-rail">
+        <div class="hub-row"><span class="hub-tag">Primary Hub · Wuhan</span><h4>Central China Normal University</h4><p>Faculty of Artificial Intelligence in Education &amp; ICAN Student Research Network.</p></div>
+        <div class="hub-row"><span class="hub-tag">Partner Hub · Nanchong</span><h4>China West Normal University</h4><p>Cross-institutional collaboration across Computer Science and Electronic Information Engineering.</p></div>
+        <div class="hub-row"><span class="hub-tag">Professional Society</span><h4>IEEE Wuhan Section (Region 10)</h4><p>Active engagement across Sensors, Nanotechnology, EDA, and Young Professionals.</p></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

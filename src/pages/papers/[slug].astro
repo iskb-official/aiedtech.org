@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import PaperArticle from '../../components/PaperArticle.astro';
+
+export async function getStaticPaths() {
+  const pubs = await getCollection('publications');
+  return pubs
+    .filter((p) => p.data.routeSection === 'papers')
+    .map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+<PaperArticle entry={entry} />

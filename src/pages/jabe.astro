@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pubs = (await getCollection('publications'))
+  .filter((p) => p.data.authorKeys.includes("jabe") && (p.data.category === 'journal' || p.data.category === 'conference'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+function buildRIS(p: typeof pubs[number]['data']): string {
+  const ty = p.category === 'conference' ? 'CONF' : 'JOUR';
+  const ym = String(p.date || p.year || '').match(/\d{4}/);
+  return [
+    `TY  - ${ty}`,
+    `TI  - ${p.title}`,
+    ...p.authors.map((a) => `AU  - ${a}`),
+    ...(ym ? [`PY  - ${ym[0]}`] : []),
+    `JO  - ${p.venue}`,
+    ...(p.doi ? [`DO  - ${p.doi}`] : []),
+    ...(p.publisherUrl ? [`UR  - ${p.publisherUrl}`] : []),
+    'ER  - ',
+  ].join('\n');
+}
+---
+<BaseLayout
+  title="Mst Mosaddeka Naher Jabe \u2014 Curriculum Vitae | AIEDTech Research Forum"
+  canonical="https://aiedtech.forum/jabe.html"
+  activeNav="profiles"
+  includeProfilesCss={true}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mst Mosaddeka Naher Jabe",
+      "jobTitle": "Researcher & Software Engineering Student",
+      "url": "https://aiedtech.forum/jabe.html",
+      "image": "https://aiedtech.forum/images/Jabe.jpg",
+      "sameAs": ["https://orcid.org/0009-0000-1686-3765"],
+      "affiliation": {
+        "@type": "ResearchOrganization",
+        "name": "AIEDTech Research Forum",
+        "parentOrganization": { "@type": "CollegeOrUniversity", "name": "China West Normal University" }
+      }
+    }
+    </script>
+  </Fragment>
+  <Fragment set:html={"<header class=\"cv-masthead\">\n                    <div class=\"masthead-bar\">\n                        <span><span class=\"masthead-dot\"></span><strong>CURRICULUM VITAE \u00b7 RESEARCHER PROFILE</strong></span>\n                        <span>CHINA WEST NORMAL UNIVERSITY \u00b7 NANCHONG</span>\n                    </div>\n                    <div class=\"cv-hero-grid\">\n                        <div class=\"cv-portrait-col\"><img src=\"images/Jabe.jpg\" alt=\"Mst Mosaddeka Naher Jabe\" /></div>\n                        <div class=\"cv-bio-col\">\n                            <div class=\"cv-id-block\">\n                                <span class=\"cv-role-tag\">Bachelor\u2019s Student in Software Engineering \u00b7 Researcher</span>\n                                <h1>Mst Mosaddeka Naher Jabe</h1>\n                                <p class=\"cv-summary\">Bachelor\u2019s student in Software Engineering at China West Normal University, specializing in Artificial Intelligence in Education (AIED). Research interests encompass real-time pedagogical tutor evaluation, comparative international AI governance policy, Explainable AI (XAI), and diagnostic learning systems.</p>\n                            </div>\n                            <div class=\"cv-actions\">\n                                <a href=\"assets/Jabe.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"btn-primary\"><i class=\"fas fa-file-pdf\"></i> Download CV (PDF)</a>\n                                <a href=\"https://orcid.org/0009-0000-1686-3765\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"btn-secondary\">ORCID Record</a>\n                                <a href=\"contact.html\" class=\"btn-secondary\">Contact</a>\n                            </div>\n                        </div>\n                    </div>\n                    <div class=\"cv-meta-strip\">\n                        <div class=\"cv-meta-cell\"><strong>Institution</strong>China West Normal University</div>\n                        <div class=\"cv-meta-cell\"><strong>Email</strong><a href=\"mailto:jabe@stu.cwnu.edu.cn\">jabe@stu.cwnu.edu.cn</a></div>\n                        <div class=\"cv-meta-cell\"><strong>ORCID</strong>0009-0000-1686-3765</div>\n                        <div class=\"cv-meta-cell\"><strong>Location</strong>Nanchong, Sichuan, China</div>\n                    </div>\n                </header>\n\n                <section class=\"cv-section reveal\">\n                    <div class=\"ed-section-head\"><div><span class=\"ed-kicker\"><span class=\"roman\">I.</span> Academic Record</span><h2>Education</h2></div></div>\n                    <div class=\"ledger-box\">\n                        <div class=\"ledger-row\">\n                            <div class=\"ledger-date\">09/2023 \u2013 Present</div>\n                            <div class=\"ledger-content\">\n                                <h3>B.S. in Software Engineering</h3>\n                                <div class=\"ledger-org\">China West Normal University \u00b7 Nanchong, Sichuan, China</div>\n                                <div class=\"ledger-details\"><strong>Focus:</strong> AIEDU Policy, Explainable AI (XAI), and Software Development tool design \u00b7 <strong>GPA:</strong> 2.82 (82.8%)</div>\n                            </div>\n                        </div>\n                    </div>\n                </section>\n\n                <section class=\"cv-section reveal\">\n                    <div class=\"ed-section-head\"><div><span class=\"ed-kicker\"><span class=\"roman\">II.</span> Research Portfolio</span><h2>Current Projects</h2></div></div>\n                    <div class=\"projects-grid\">\n                        <article class=\"project-cell\"><span class=\"project-tag\">Diagnostics</span><h3>StrucIn-X</h3><p>Interpretable math skill identification systems grounding automated diagnoses in structural invariance.</p></article>\n                        <article class=\"project-cell\"><span class=\"project-tag\">Edge Hardware</span><h3>Neuromorphic Edge Diagnostics</h3><p>Multi-task spiking architectures for noise-robust fault classification and component health prognostics.</p></article>\n                        <article class=\"project-cell\"><span class=\"project-tag\">3D Vision</span><h3>Sketch2Voxel</h3><p>Sketch-to-voxel generation pipeline supporting geometric modeling and 3D computer vision workflows.</p></article>\n                        <article class=\"project-cell\"><span class=\"project-tag\">Policy</span><h3>AI Governance</h3><p>Cross-jurisdictional policy analysis examining China, Singapore, and EU educational AI regulations.</p></article>\n                    </div>\n                </section>\n\n                <section class=\"cv-section reveal\">\n                    <div class=\"ed-section-head\"><div><span class=\"ed-kicker\"><span class=\"roman\">III.</span> Capabilities</span><h2>Technical Skills &amp; Languages</h2></div></div>\n                    <div class=\"two-col-matrix\">\n                        <div class=\"matrix-pane\">\n                            <h3>Technical Skills</h3>\n                            <ul class=\"clean-spec-list\">\n                                <li>Artificial intelligence and model interpretability (XAI)</li>\n                                <li>Embedded systems and microcontroller programming</li>\n                                <li>Software engineering tools, testing, and simulation</li>\n                                <li>Brand analytics, copywriting, SEO, and outreach</li>\n                            </ul>\n                        </div>\n                        <div class=\"matrix-pane\">\n                            <h3>Languages</h3>\n                            <div class=\"lang-grid\">\n                                <div class=\"lang-box\"><strong>Bengali</strong><span>Native</span></div>\n                                <div class=\"lang-box\"><strong>English</strong><span>Advanced</span></div>\n                                <div class=\"lang-box\"><strong>Hindi</strong><span>Advanced</span></div>\n                                <div class=\"lang-box\"><strong>Chinese (Mandarin)</strong><span>Intermediate</span></div>\n                            </div>\n                        </div>\n                    </div>\n                </section>\n\n                <section class=\"cv-section reveal\">\n                    <div class=\"ed-section-head\"><div><span class=\"ed-kicker\"><span class=\"roman\">IV.</span> Appointments &amp; Recognition</span><h2>Experience &amp; Awards</h2></div></div>\n                    <div class=\"two-col-matrix\">\n                        <div class=\"matrix-pane\">\n                            <h3>Work Experience</h3>\n                            <ul class=\"clean-spec-list\">\n                                <li><strong>Client Advisor (07/2023 \u2013 Present)</strong> \u2014 NexGen Insights Co., Dhaka, Bangladesh</li>\n                                <li><strong>Campus Ambassador (05/2022 \u2013 03/2024)</strong> \u2014 BCPS, SILSWA, Shuhash</li>\n                            </ul>\n                        </div>\n                        <div class=\"matrix-pane\">\n                            <h3>Awards &amp; Honors</h3>\n                            <ul class=\"clean-spec-list\">\n                                <li><strong>Best Research Participating Award</strong> (2026)</li>\n                                <li><strong>Badminton Tournament Champion</strong> (2025 &amp; 2026)</li>\n                                <li><strong>Best Achieving Student Award</strong> (2025)</li>\n                                <li><strong>Active Member, AIEDTech Research Forum</strong></li>\n                            </ul>\n                        </div>\n                    </div>\n                </section>\n\n                <section class=\"cv-section reveal\">\n                    <div class=\"ed-section-head\"><div><span class=\"ed-kicker\"><span class=\"roman\">V.</span> Peer-Reviewed Output</span><h2>Selected Publications</h2></div></div>\n                    <div class=\"pub-ledger\">"} />
+  {pubs.map((entry) => {
+    const p = entry.data;
+    const isConf = p.category === 'conference';
+    const href = p.routeSection === 'external' ? p.publisherUrl : `${p.routeSection}/${p.slug}.html`;
+    return (
+      <article class="pub-row">
+        <div class="pub-side">
+          <span class="pub-yr">{p.year}</span>
+          <span class={`pub-badge ${isConf ? 'badge-conf' : 'badge-pub'}`}>{isConf ? 'IEEE Conf.' : 'Journal'}</span>
+        </div>
+        <div class="pub-body">
+          <h4><a href={href}>{p.title}</a></h4>
+          <p class="pub-contrib"><strong>Authors:</strong> {p.authors.join(', ')}</p>
+          <p class="pub-venue">{p.venue}{p.doi ? ` · DOI: ${p.doi}` : ''}</p>
+          <div class="pub-actions">
+            <a href={href} class="ed-action-btn">Abstract</a>
+            {p.pdf && <a href={p.pdf} target="_blank" rel="noopener noreferrer" class="ed-action-btn primary-action">PDF</a>}
+            {p.apa && <button type="button" class="ed-action-btn copy-btn" data-citation={p.apa}>APA</button>}
+            {p.bibtex && <button type="button" class="ed-action-btn copy-btn" data-citation={p.bibtex}>BibTeX</button>}
+            <button type="button" class="ed-action-btn copy-btn" data-citation={buildRIS(p)}>RIS</button>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+  <Fragment set:html={"</div>\n                </section>"} />
+</BaseLayout>

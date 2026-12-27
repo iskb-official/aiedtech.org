@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allFaqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order);
+const researchFaqs = await Promise.all(allFaqs.filter((f) => f.data.category === 'research').map(async (f) => ({ f, ...(await render(f)) })));
+const collabFaqs = await Promise.all(allFaqs.filter((f) => f.data.category === 'collaboration').map(async (f) => ({ f, ...(await render(f)) })));
+---
+<BaseLayout
+  title="FAQs — AIEDTech Research Forum"
+  description="Frequently asked questions about the AIEDTech Research Forum, neuro-symbolic AI, open-source datasets, and academic collaborations."
+  canonical="https://aiedtech.forum/faqs.html"
+>
+  <header class="page-masthead">
+    <div class="masthead-bar">
+      <span><span class="masthead-dot"></span><strong>FREQUENTLY ASKED QUESTIONS</strong></span>
+      <span>AIEDTECH RESEARCH FORUM · REFERENCE DESK</span>
+    </div>
+    <div class="masthead-intro" style="border-bottom:none;">
+      <h1>Frequently Asked Questions</h1>
+      <p>Answers regarding our research scope, neuro-symbolic diagnostic pipelines, open-source datasets, and academic collaboration opportunities.</p>
+    </div>
+  </header>
+
+  <section class="lab-section reveal" aria-labelledby="faq-research-heading">
+    <div class="ed-section-head">
+      <div><span class="ed-kicker"><span class="roman">I.</span> Scope &amp; Methods</span><h2 id="faq-research-heading">Research &amp; Focus</h2></div>
+    </div>
+    <div class="faq-list">
+      {researchFaqs.map(({ f, Content }) => (
+        <details class="faq-item" open={f.data.defaultOpen}>
+          <summary>{f.data.question}</summary>
+          <div class="faq-answer"><Content /></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="lab-section reveal" aria-labelledby="faq-collab-heading">
+    <div class="ed-section-head">
+      <div><span class="ed-kicker"><span class="roman">II.</span> Partnerships</span><h2 id="faq-collab-heading">Collaboration &amp; Open Access</h2></div>
+    </div>
+    <div class="faq-list">
+      {collabFaqs.map(({ f, Content }) => (
+        <details class="faq-item" open={f.data.defaultOpen}>
+          <summary>{f.data.question}</summary>
+          <div class="faq-answer"><Content /></div>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

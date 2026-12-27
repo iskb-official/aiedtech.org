@@ -1,0 +1,262 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pubs = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+
+const groups = [
+  { key: 'journal', title: 'Published & Accepted Journals', unit: 'ARTICLES', fillCls: '' },
+  { key: 'conference', title: 'Conference Proceedings', unit: 'PROCEEDINGS', fillCls: 'f-conf' },
+  { key: 'review', title: 'Submitted & Under Peer Review', unit: 'MANUSCRIPTS', fillCls: 'f-rev' },
+  { key: 'preprint', title: 'Preprints & Supplementary Datasets', unit: 'PREPRINTS', fillCls: 'f-prep' },
+  { key: 'software', title: 'Software & Open-Source Hardware Projects', unit: 'ARTIFACTS', fillCls: 'f-soft' },
+] as const;
+
+const counts: Record<string, number> = {};
+for (const g of groups) {
+  counts[g.key] = pubs.filter((p) => p.data.category === g.key).length;
+}
+const maxCat = Math.max(1, ...Object.values(counts));
+
+const yearMap: Record<string, number> = {};
+for (const p of pubs) {
+  const m = String(p.data.date || p.data.year || '').match(/20\d{2}/);
+  const yr = m ? m[0] : '2024';
+  yearMap[yr] = (yearMap[yr] || 0) + 1;
+}
+const years = Object.keys(yearMap).sort();
+const maxYr = Math.max(1, ...years.map((y) => yearMap[y]));
+
+function pubUrl(p: typeof pubs[number]['data']): string {
+  return p.routeSection === 'external' ? p.publisherUrl : `${p.routeSection}/${p.slug}.html`;
+}
+
+function buildRIS(p: typeof pubs[number]['data']): string {
+  const ty = p.category === 'conference' ? 'CONF' : p.category === 'software' ? 'COMP' : 'JOUR';
+  const ym = String(p.date || p.year || '').match(/\d{4}/);
+  return [
+    `TY  - ${ty}`,
+    `TI  - ${p.title}`,
+    ...p.authors.map((a) => `AU  - ${a}`),
+    ...(ym ? [`PY  - ${ym[0]}`] : []),
+    `JO  - ${p.venue}`,
+    ...(p.doi ? [`DO  - ${p.doi}`] : []),
+    ...(p.publisherUrl ? [`UR  - ${p.publisherUrl}`] : []),
+    'ER  - ',
+  ].join('\n');
+}
+
+function pad2(n: number): string {
+  return n < 10 ? `0${n}` : `${n}`;
+}
+---
+<BaseLayout
+  title="Research & Publications — AIEDTech Research Forum"
+  description="Explore the computational frameworks, peer-reviewed journal articles, IEEE conference proceedings, and open-source artifacts from the AIEDTech Research Forum."
+  canonical="https://aiedtech.forum/publications.html"
+  activeNav="research"
+>
+  <header class="page-masthead">
+    <div class="masthead-bar">
+      <span><span class="masthead-dot"></span><strong>BIBLIOGRAPHY &amp; SYSTEMS ARCHIVE</strong></span>
+      <span>AIEDTECH RESEARCH FORUM · PEER-REVIEWED OUTPUT</span>
+    </div>
+    <div class="masthead-body-split">
+      <div>
+        <h1>Research &amp; Publications</h1>
+        <p>Computational architectures and theoretical frameworks that make educational and cyber-physical AI systems verifiable, interpretable, and deployable on constrained hardware. Filter, search, preview PDFs inline, or export citations in APA, BibTeX, and RIS.</p>
+      </div>
+      <aside class="masthead-stack" aria-label="Reproducible Lab Stack">
+        <div class="masthead-stack-title">Reproducible Lab Stack</div>
+        <div class="stack-tags">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">PyTorch</span>
+          <span class="stack-tag">XGBoost</span>
+          <span class="stack-tag">SHAP XAI</span>
+          <span class="stack-tag">Z3 Solver</span>
+          <span class="stack-tag">Streamlit</span>
+          <span class="stack-tag">SNNs</span>
+          <span class="stack-tag">IoT Edge</span>
+        </div>
+      </aside>
+    </div>
+    <div class="tally-strip">
+      <div class="tally-cell"><div class="tally-num">{counts.journal < 10 ? <>0<span>{counts.journal}</span></> : <span>{counts.journal}</span>}</div><div class="tally-label">Published Journal Articles</div></div>
+      <div class="tally-cell"><div class="tally-num">{counts.conference < 10 ? <>0<span>{counts.conference}</span></> : <span>{counts.conference}</span>}</div><div class="tally-label">IEEE Conference Proceedings</div></div>
+      <div class="tally-cell"><div class="tally-num">{counts.review < 10 ? <>0<span>{counts.review}</span></> : <span>{counts.review}</span>}</div><div class="tally-label">Manuscripts Under Peer Review</div></div>
+      <div class="tally-cell"><div class="tally-num">{counts.software < 10 ? <>0<span>{counts.software}</span></> : <span>{counts.software}</span>}</div><div class="tally-label">Zenodo Hardware &amp; Sim Releases</div></div>
+    </div>
+  </header>
+
+  <section class="lab-section reveal" aria-labelledby="frameworks-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">I.</span> Core Architectures</span>
+        <h2 id="frameworks-heading">Active Frameworks &amp; Pipelines</h2>
+      </div>
+      <p class="ed-section-note">Foundational diagnostic and didactic architectures developed across our research program.</p>
+    </div>
+    <div class="frameworks-matrix">
+      <article class="framework-pane">
+        <div>
+          <div class="framework-code"><span>PIPELINE 01</span><span>EXPLAINABLE DIAGNOSTICS</span></div>
+          <h3>StrucIn-X Expert Diagnostic Pipeline</h3>
+          <p>Structural invariance-based Explainable AI (XAI) system engineered to generate transparent, step-level solution traces diagnosing atomic skill failures from multimodal task and sensor data.</p>
+        </div>
+        <div class="framework-specs">Structural Invariance · Atomic Skill Failure (ASF) · Multimodal XAI</div>
+      </article>
+      <article class="framework-pane">
+        <div>
+          <div class="framework-code"><span>ARCHITECTURE 02</span><span>NEURO-SYMBOLIC AIED</span></div>
+          <h3>Neuro-Symbolic Didactic Transposition (NSDT)</h3>
+          <p>Four-phase architectural framework mapping formal domain expertise into verifiable pedagogical instruction via State-Transform Graphs and First-Order Logic / Z3 verification loops.</p>
+        </div>
+        <div class="framework-specs">State-Transform Graphs · First-Order Logic · Z3 Verification Loop</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lab-section reveal" aria-labelledby="bib-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">II.</span> Complete Record</span>
+        <h2 id="bib-heading">Indexed Bibliography &amp; Analytics</h2>
+      </div>
+      <p class="ed-section-note">Filter by venue track or search by title, author, or DOI. Export any record as APA, BibTeX, or RIS.</p>
+    </div>
+
+    <div class="pub-analytics">
+      <div>
+        <div class="pub-analytics-title">Output Distribution by Track</div>
+        {groups.map((g) => {
+          const c = counts[g.key];
+          const pct = Math.round((c / maxCat) * 100);
+          return (
+            <div class="analytics-bar-row">
+              <span>{g.key.charAt(0).toUpperCase() + g.key.slice(1)}</span>
+              <div class="analytics-track"><div class={`analytics-fill ${g.fillCls}`} style={`width:${pct}%;`}></div></div>
+              <span style="text-align:right; color:var(--ink);">{c}</span>
+            </div>
+          );
+        })}
+      </div>
+      <div>
+        <div class="pub-analytics-title">Annual Output Timeline ({pubs.length} Total Indexed Works)</div>
+        <div class="year-bars">
+          {years.map((y) => {
+            const h = Math.max(14, Math.round((yearMap[y] / maxYr) * 74));
+            return (
+              <div class="year-col">
+                <span class="year-col-val">{yearMap[y]}</span>
+                <div class={`year-col-bar ${y === years[years.length - 1] ? 'accent' : ''}`} style={`height:${h}px;`}></div>
+                <span class="year-col-lbl">{y}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+
+    <div class="bib-toolbar">
+      <div class="filter-tabs" role="tablist" aria-label="Filter publications by category">
+        <button type="button" class="bib-tab active" data-filter="all">All ({pubs.length})</button>
+        <button type="button" class="bib-tab" data-filter="journal">Journals ({counts.journal})</button>
+        <button type="button" class="bib-tab" data-filter="conference">Conferences ({counts.conference})</button>
+        <button type="button" class="bib-tab" data-filter="review">Under Review ({counts.review})</button>
+        <button type="button" class="bib-tab" data-filter="preprint">Preprints ({counts.preprint})</button>
+        <button type="button" class="bib-tab" data-filter="software">Software ({counts.software})</button>
+      </div>
+      <div class="bib-search-box">
+        <i class="fas fa-search"></i>
+        <input type="search" id="bib-search-input" placeholder="Filter by title, author, venue, or DOI..." aria-label="Filter publications" />
+      </div>
+    </div>
+
+    {groups.map((g) => {
+      const items = pubs.filter((p) => p.data.category === g.key);
+      if (!items.length) return null;
+      return (
+        <div class="bib-group" data-group={g.key}>
+          <div class="bib-group-header">
+            <h3>{g.title}</h3>
+            <span class="bib-group-count">{pad2(items.length)} {g.unit}</span>
+          </div>
+          <div class="bib-table">
+            {items.map((entry) => {
+              const p = entry.data;
+              const isExt = p.routeSection === 'external';
+              const href = pubUrl(p);
+              return (
+                <article class="bib-entry" data-category={p.category}>
+                  <div class="bib-side">
+                    <span class="bib-year">{p.year}</span>
+                    <span class={`status-tag ${p.badgeClass}`}>{p.statusLabel}</span>
+                  </div>
+                  <div class="bib-main">
+                    <h4>
+                      <a href={href} target={isExt ? '_blank' : undefined} rel={isExt ? 'noopener noreferrer' : undefined}>
+                        {p.title}
+                      </a>
+                    </h4>
+                    <p class="bib-authors"><strong>Authors:</strong> {p.authors.join(', ')}</p>
+                    <p class="bib-venue">
+                      <strong>Venue:</strong> {p.venue}
+                      {p.doi && <> · <span class="bib-doi">DOI: {p.doi}</span></>}
+                    </p>
+                    <div class="bib-actions">
+                      {!isExt && <a href={href} class="ed-action-btn">Abstract</a>}
+                      {p.publisherUrl && <a href={p.publisherUrl} target="_blank" rel="noopener noreferrer" class="ed-action-btn">Publisher</a>}
+                      {p.pdf && <a href={p.pdf} target="_blank" rel="noopener noreferrer" class="ed-action-btn primary-action">PDF</a>}
+                      {p.supplementPdf && <a href={p.supplementPdf} target="_blank" rel="noopener noreferrer" class="ed-action-btn">Supplement</a>}
+                      {p.apa && <button type="button" class="ed-action-btn copy-btn" data-citation={p.apa}>APA</button>}
+                      {p.bibtex && <button type="button" class="ed-action-btn copy-btn" data-citation={p.bibtex}>BibTeX</button>}
+                      <button type="button" class="ed-action-btn copy-btn" data-citation={buildRIS(p)}>RIS</button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      );
+    })}
+
+    <div id="bib-empty" class="empty-state">No publications match your current filter or search query.</div>
+  </section>
+
+  <script is:inline slot="scripts">
+    (function () {
+      var tabs = document.querySelectorAll('.bib-tab[data-filter]');
+      var searchInput = document.getElementById('bib-search-input');
+      var emptyState = document.getElementById('bib-empty');
+      var activeFilter = 'all';
+
+      function apply() {
+        var q = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        var visibleTotal = 0;
+        document.querySelectorAll('.bib-group').forEach(function (group) {
+          var gKey = group.getAttribute('data-group');
+          var groupVisible = 0;
+          group.querySelectorAll('.bib-entry').forEach(function (entry) {
+            var cat = entry.getAttribute('data-category');
+            var show = (activeFilter === 'all' || cat === activeFilter || gKey === activeFilter) && (!q || entry.textContent.toLowerCase().indexOf(q) !== -1);
+            entry.style.display = show ? '' : 'none';
+            if (show) { groupVisible++; visibleTotal++; }
+          });
+          group.style.display = groupVisible > 0 ? '' : 'none';
+        });
+        if (emptyState) emptyState.style.display = visibleTotal === 0 ? 'block' : 'none';
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          activeFilter = tab.getAttribute('data-filter');
+          apply();
+        });
+      });
+      if (searchInput) searchInput.addEventListener('input', apply);
+    })();
+  </script>
+</BaseLayout>

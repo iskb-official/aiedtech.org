@@ -1,0 +1,188 @@
+media:
+  - name: papers
+    label: Paper PDFs & Previews
+    input: public/papers
+    output: /papers
+  - name: news
+    label: Conference News PDFs
+    input: public/news
+    output: /news
+  - name: images
+    label: Team Photos & Brand Assets
+    input: public/images
+    output: /images
+  - name: cvs
+    label: Researcher CVs (PDF)
+    input: public/assets
+    output: /assets
+
+content:
+  - name: publications
+    label: Publications & Papers
+    type: collection
+    path: src/content/publications
+    format: yaml-frontmatter
+    filename: "{fields.id}.md"
+    view:
+      fields: [title, category, statusLabel, year, doi]
+      primary: title
+      sort: [order, date]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: id, label: Short ID (unique), type: string, required: true, description: "e.g., ieir2026, pinloop, alm" }
+      - { name: slug, label: URL Slug, type: string, required: true, description: "Generates /papers/<slug>.html or /news/<slug>.html" }
+      - name: routeSection
+        label: URL Section
+        type: select
+        default: papers
+        options:
+          values:
+            - { value: papers, label: "Papers (/papers/...)" }
+            - { value: news, label: "Conference News (/news/...)" }
+            - { value: external, label: "External Link Only (e.g., Zenodo)" }
+      - { name: order, label: Display Order (smaller = higher), type: number, default: 1 }
+      - name: category
+        label: Track / Category
+        type: select
+        required: true
+        options:
+          values:
+            - { value: journal, label: "Published Journal" }
+            - { value: conference, label: "IEEE / Conference" }
+            - { value: review, label: "Under Peer Review" }
+            - { value: preprint, label: "Preprint" }
+            - { value: software, label: "Software / Hardware (Zenodo)" }
+      - { name: statusLabel, label: Status Badge Label, type: string, required: true, description: "e.g., Published Journal, Conference Published, Journal Under Review" }
+      - name: badgeClass
+        label: Badge Color
+        type: select
+        default: tag-green
+        options:
+          values:
+            - { value: tag-green, label: "Green (Journal)" }
+            - { value: tag-blue, label: "Blue (Conference)" }
+            - { value: tag-amber, label: "Amber (Under Review)" }
+            - { value: tag-purple, label: "Purple (Preprint)" }
+            - { value: tag-slate, label: "Slate (Software)" }
+      - { name: year, label: Display Date (Badge), type: string, required: true, description: "e.g., DEC 2026" }
+      - { name: date, label: ISO Date (YYYY-MM-DD), type: string, required: true }
+      - { name: featuredHero, label: Feature as Latest Dispatch on Home?, type: boolean, default: false }
+      - { name: featuredShowcase, label: Feature in 3-Card Showcase on Home?, type: boolean, default: false }
+      - name: feedCategory
+        label: Home News Feed Filter
+        type: select
+        default: ""
+        options:
+          values:
+            - { value: "", label: "Hide from news feed" }
+            - { value: conference, label: "Conference" }
+            - { value: journal, label: "Journal / SLR" }
+      - { name: title, label: Paper Title, type: string, required: true }
+      - name: authors
+        label: Authors (Citation Short Form)
+        type: string
+        list: true
+        required: true
+        description: "One author per item, e.g. Hasan, M. S."
+      - name: authorKeys
+        label: Link to Lab CV Pages
+        type: select
+        multiple: true
+        options:
+          values: [shakib, jabe, pirzado, ahmed]
+      - { name: venue, label: Venue / Journal / Conference, type: string, required: true }
+      - { name: doi, label: DOI (without https://doi.org/), type: string }
+      - { name: publisherUrl, label: Publisher / External URL, type: string }
+      - { name: pdf, label: PDF Path (e.g. papers/my-paper.pdf), type: string }
+      - { name: supplementPdf, label: Supplement PDF Path, type: string }
+      - { name: codeUrl, label: GitHub Repository URL, type: string }
+      - { name: image, label: Preview Image Path (for news pages), type: string }
+      - { name: venueTag, label: Short Venue Tag, type: string, description: "e.g., IEEE IEIR • 2026" }
+      - { name: summary, label: Short Summary (for Home & Listings), type: text, required: true }
+      - { name: keywords, label: Keywords, type: string, list: true }
+      - { name: apa, label: APA Citation, type: text }
+      - { name: bibtex, label: BibTeX Entry, type: text }
+      - { name: body, label: Full Abstract (Markdown), type: rich-text }
+
+  - name: team
+    label: Team & Collaborators
+    type: collection
+    path: src/content/team
+    format: yaml-frontmatter
+    filename: "{fields.id}.md"
+    view:
+      fields: [name, role, institution, tier]
+      primary: name
+      sort: [order]
+    fields:
+      - { name: id, label: ID, type: string, required: true }
+      - { name: name, label: Full Name, type: string, required: true }
+      - { name: altName, label: Alternate / Chinese Name, type: string }
+      - name: tier
+        label: Group
+        type: select
+        options:
+          values:
+            - { value: core, label: "Primary Lab Member" }
+            - { value: collaborator, label: "International Collaborator" }
+      - { name: order, label: Order, type: number, default: 10 }
+      - { name: role, label: Role, type: string, required: true }
+      - { name: institution, label: Institution, type: string, required: true }
+      - { name: program, label: Degree / Program, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: orcid, label: ORCID URL, type: string }
+      - { name: scholar, label: Google Scholar URL, type: string }
+      - { name: github, label: GitHub URL, type: string }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: badges, label: Profile Badges, type: string, list: true }
+      - { name: photo, label: Photo Path (e.g. images/Photo.jpg), type: string }
+      - { name: monogram, label: Monogram (if no photo), type: string }
+      - { name: focusAreas, label: Focus Areas / Joint Works, type: string }
+      - { name: profileUrl, label: HTML Profile URL (e.g. shakib.html), type: string }
+      - { name: bioUrl, label: Biography URL, type: string }
+      - { name: zhUrl, label: Chinese CV URL, type: string }
+      - { name: cvPdf, label: English CV PDF Path, type: string }
+      - { name: cvZhPdf, label: Chinese CV PDF Path, type: string }
+      - { name: summary, label: Short Bio, type: text, required: true }
+
+  - name: milestones
+    label: Lab Milestones
+    type: collection
+    path: src/content/milestones
+    format: yaml-frontmatter
+    view:
+      fields: [title, tag, date]
+      primary: title
+    fields:
+      - { name: order, label: Order, type: number, default: 10 }
+      - { name: date, label: Date Label, type: string, required: true }
+      - { name: tag, label: Category Tag, type: string, required: true }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: summary, label: Summary, type: text, required: true }
+      - { name: url, label: Link URL (optional), type: string }
+      - { name: external, label: External Link?, type: boolean, default: false }
+
+  - name: faqs
+    label: FAQs
+    type: collection
+    path: src/content/faqs
+    format: yaml-frontmatter
+    view:
+      fields: [question, category, order]
+      primary: question
+      sort: [order]
+    fields:
+      - { name: order, label: Order, type: number, default: 10 }
+      - name: category
+        label: Section
+        type: select
+        options:
+          values:
+            - { value: research, label: "Research & Focus" }
+            - { value: collaboration, label: "Collaboration & Open Access" }
+      - { name: question, label: Question, type: string, required: true }
+      - { name: defaultOpen, label: Expanded by default?, type: boolean, default: false }
+      - { name: body, label: Answer (Markdown), type: rich-text }

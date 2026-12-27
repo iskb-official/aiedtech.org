@@ -1,0 +1,466 @@
+/* ==========================================================================
+   AIEDTech Research Forum — Profile / CV / Biography Shared Module Styles
+   Consumed by shakib.html, bioshakib.html, and shakibcn.html
+   Uses strictly lab-core.css tokens (zero hardcoded colors).
+   ========================================================================== */
+
+.cv-masthead,
+.bio-masthead {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--primary);
+    margin-bottom: 3.5rem;
+}
+
+.cv-hero-grid {
+    display: grid;
+    grid-template-columns: 235px 1fr;
+    border-bottom: 1px solid var(--rule);
+}
+.cv-portrait-col {
+    border-right: 1px solid var(--rule);
+    background: var(--surface-alt);
+    overflow: hidden;
+    min-height: 270px;
+}
+.cv-portrait-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+.cv-bio-col {
+    padding: 2.3rem 2.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+.cv-role-tag,
+.bio-role-tag,
+.role-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+}
+.cv-id-block h1,
+.bio-hero-body h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+}
+.cv-subname,
+.bio-subname {
+    font-size: 1rem;
+    color: var(--primary);
+    font-weight: 500;
+    margin-bottom: 0.7rem;
+}
+.cv-summary,
+.bio-lead {
+    font-size: 0.96rem;
+    line-height: 1.74;
+    color: var(--ink-soft);
+}
+.cv-actions,
+.bio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.cv-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--bg);
+}
+.cv-meta-cell {
+    padding: 0.95rem 1.35rem;
+    border-right: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+}
+.cv-meta-cell:last-child { border-right: none; }
+.cv-meta-cell strong {
+    display: block;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.18rem;
+}
+.cv-meta-cell a { color: var(--primary); }
+
+/* Ledger (Education, Experience, Referees) */
+.ledger-box {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+}
+.ledger-org {
+    font-size: 0.88rem;
+    color: var(--primary);
+    font-weight: 500;
+    margin-bottom: 0.45rem;
+}
+.ledger-details {
+    font-size: 0.91rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+}
+.ledger-details strong { color: var(--ink); }
+
+/* Projects 4-col grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+    background: var(--surface);
+}
+.project-cell {
+    padding: 1.85rem 2rem;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}
+.project-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+}
+.project-cell h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+.project-cell p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+}
+
+/* Two-Column Skills & Languages Matrix */
+.two-col-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+}
+.matrix-pane {
+    padding: 2rem 2.2rem;
+    border-right: 1px solid var(--rule);
+}
+.matrix-pane:last-child { border-right: none; }
+.matrix-pane h3 {
+    font-family: var(--serif);
+    font-size: 1.28rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1rem;
+}
+.clean-spec-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.clean-spec-list li {
+    position: relative;
+    padding: 0.48rem 0 0.48rem 1.2rem;
+    border-bottom: 1px solid var(--rule-subtle);
+    font-size: 0.91rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+.clean-spec-list li:last-child { border-bottom: none; }
+.clean-spec-list li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+.clean-spec-list strong { color: var(--ink); }
+
+/* Chinese CV Info Table & CEFR Table */
+.info-grid-table {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+    background: var(--surface);
+}
+.info-cell {
+    padding: 0.9rem 1.25rem;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.89rem;
+    color: var(--ink-soft);
+}
+.info-cell strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+}
+.cefr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+}
+.cefr-table th, .cefr-table td {
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--rule);
+    text-align: left;
+}
+.cefr-table th {
+    background: var(--surface-alt);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink);
+}
+.pub-group-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: var(--surface-alt);
+    border: 1px solid var(--rule);
+    border-bottom: none;
+    padding: 0.6rem 1.25rem;
+    margin-top: 1.5rem;
+}
+.pub-num {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Biography Specific Layout */
+.bio-hero-body {
+    padding: 2.6rem 2.8rem;
+    border-bottom: 1px solid var(--rule);
+}
+.bio-facts-table {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--bg);
+}
+.fact-cell {
+    padding: 1rem 1.4rem;
+    border-right: 1px solid var(--rule);
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+}
+.fact-cell:last-child { border-right: none; }
+.fact-cell strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+}
+.prose-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+}
+.prose-panel {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 2rem 2.2rem;
+}
+.prose-panel p {
+    font-size: 0.95rem;
+    line-height: 1.78;
+    color: var(--ink-soft);
+}
+.thesis-callout {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    padding: 1.35rem 1.65rem;
+    margin-top: 1.75rem;
+}
+.thesis-callout-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+}
+.pillars-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--rule);
+    background: var(--surface);
+}
+.pillar-box {
+    padding: 1.9rem;
+    border-right: 1px solid var(--rule);
+}
+.pillar-box:last-child { border-right: none; }
+.pillar-code {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+}
+.pillar-box h3 {
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    margin-bottom: 0.6rem;
+}
+.pillar-box p {
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: var(--ink-soft);
+}
+.bib-ledger {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+}
+.bib-item-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    border-bottom: 1px solid var(--rule);
+}
+.bib-item-row:last-child { border-bottom: none; }
+.bib-item-tag {
+    padding: 1.25rem;
+    border-right: 1px solid var(--rule);
+    background: var(--bg);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+.bib-item-body {
+    padding: 1.25rem 1.65rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+}
+.bib-item-body a {
+    color: var(--primary);
+    font-weight: 600;
+}
+.plates-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+}
+.plate-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    margin: 0;
+}
+.plate-frame {
+    height: 225px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface-alt);
+}
+.plate-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+.plate-caption {
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.plate-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.plate-text {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+}
+.inquiry-band {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--primary);
+    padding: 2.2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+.inquiry-band h3 {
+    font-family: var(--serif);
+    font-size: 1.38rem;
+    margin-bottom: 0.35rem;
+}
+.inquiry-band p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    max-width: 600px;
+}
+
+@media (max-width: 1040px) {
+    .pillars-matrix { grid-template-columns: 1fr; }
+    .pillar-box { border-right: none; border-bottom: 1px solid var(--rule); }
+    .pillar-box:last-child { border-bottom: none; }
+    .plates-grid { grid-template-columns: repeat(2, 1fr); }
+    .info-grid-table { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 820px) {
+    .cv-hero-grid, .two-col-matrix, .prose-columns, .projects-grid, .bib-item-row {
+        grid-template-columns: 1fr;
+    }
+    .cv-portrait-col, .matrix-pane, .bib-item-tag {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+    }
+    .cv-meta-strip, .bio-facts-table {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cv-meta-cell:nth-child(2), .fact-cell:nth-child(2) { border-right: none; }
+    .cv-meta-cell:nth-child(1), .cv-meta-cell:nth-child(2),
+    .fact-cell:nth-child(1), .fact-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 600px) {
+    .cv-bio-col, .bio-hero-body, .matrix-pane, .prose-panel, .inquiry-band {
+        padding: 1.4rem;
+    }
+    .cv-meta-strip, .bio-facts-table, .plates-grid, .info-grid-table {
+        grid-template-columns: 1fr;
+    }
+    .cv-meta-cell, .fact-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+    }
+    .cv-meta-cell:last-child, .fact-cell:last-child { border-bottom: none; }
+}

@@ -1,0 +1,62 @@
+---
+interface Props {
+  id: string;
+  venueTag?: string;
+  year?: string;
+  statusLabel?: string;
+}
+const { id, venueTag = 'RESEARCH', year = '', statusLabel = '' } = Astro.props;
+---
+{id === 'pinloop' ? (
+  <div class="pub-plate plate-pinloop">
+    <div class="pub-plate-top"><span>FIG. 01 · MDPI SENSORS</span><span>2026</span></div>
+    <svg viewBox="0 0 280 92" class="pub-plate-svg" aria-hidden="true">
+      <rect x="8" y="28" width="52" height="36" fill="none" stroke="rgba(246,243,236,0.75)" stroke-width="1.3" />
+      <text x="34" y="50" text-anchor="middle" fill="#F6F3EC" font-family="JetBrains Mono" font-size="8">TF-IDF</text>
+      <line x1="60" y1="46" x2="88" y2="46" stroke="#F2A08D" stroke-width="1.4" />
+      <rect x="88" y="18" width="76" height="56" fill="rgba(255,255,255,0.08)" stroke="#F6F3EC" stroke-width="1.3" />
+      <text x="126" y="42" text-anchor="middle" fill="#F6F3EC" font-family="JetBrains Mono" font-size="8.5">XGBoost</text>
+      <text x="126" y="56" text-anchor="middle" fill="rgba(246,243,236,0.7)" font-family="JetBrains Mono" font-size="7">MRBench</text>
+      <line x1="164" y1="46" x2="192" y2="46" stroke="#F2A08D" stroke-width="1.4" />
+      <circle cx="226" cy="46" r="24" fill="none" stroke="#F2A08D" stroke-width="1.5" />
+      <text x="226" y="49" text-anchor="middle" fill="#F6F3EC" font-family="JetBrains Mono" font-size="8">RULES</text>
+    </svg>
+    <div class="pub-plate-metric"><span>Edge Latency</span><strong>116.20 ms</strong></div>
+  </div>
+) : id === 'alm' ? (
+  <div class="pub-plate plate-alm">
+    <div class="pub-plate-top"><span>FIG. 02 · MDPI SENSORS</span><span>2025</span></div>
+    <svg viewBox="0 0 280 92" class="pub-plate-svg" aria-hidden="true">
+      <path d="M 8 56 Q 34 10, 60 56 T 112 56 T 164 56 T 216 56 T 272 56" fill="none" stroke="#8BD5A8" stroke-width="2" />
+      <path d="M 8 56 Q 34 26, 60 56 T 112 56 T 164 56 T 216 56 T 272 56" fill="none" stroke="rgba(246,243,236,0.4)" stroke-width="1.2" stroke-dasharray="4 4" />
+      <circle cx="112" cy="56" r="4" fill="#F2A08D" />
+      <circle cx="216" cy="56" r="4" fill="#8BD5A8" />
+      <text x="12" y="84" fill="rgba(246,243,236,0.75)" font-family="JetBrains Mono" font-size="7.5">I/V TELEMETRY &rarr; 1D-CNN DIAGNOSTIC NODE</text>
+    </svg>
+    <div class="pub-plate-metric"><span>Diagnostic Accuracy</span><strong>93.3%</strong></div>
+  </div>
+) : id === 'emoai' ? (
+  <div class="pub-plate plate-emoai">
+    <div class="pub-plate-top"><span>FIG. 03 · JKSU-CIS</span><span>2026</span></div>
+    <svg viewBox="0 0 280 92" class="pub-plate-svg" aria-hidden="true">
+      <rect x="14" y="24" width="60" height="44" fill="none" stroke="rgba(246,243,236,0.8)" stroke-width="1.3" />
+      <text x="44" y="49" text-anchor="middle" fill="#F6F3EC" font-family="JetBrains Mono" font-size="8">EDGE NLP</text>
+      <line x1="74" y1="46" x2="108" y2="46" stroke="#F2A08D" stroke-width="1.4" stroke-dasharray="3 3" />
+      <rect x="108" y="24" width="60" height="44" fill="rgba(255,255,255,0.08)" stroke="#F6F3EC" stroke-width="1.3" />
+      <text x="138" y="49" text-anchor="middle" fill="#F6F3EC" font-family="JetBrains Mono" font-size="8">DID HASH</text>
+      <line x1="168" y1="46" x2="202" y2="46" stroke="#F2A08D" stroke-width="1.4" stroke-dasharray="3 3" />
+      <rect x="202" y="24" width="60" height="44" fill="none" stroke="#F2A08D" stroke-width="1.4" />
+      <text x="232" y="49" text-anchor="middle" fill="#F6F3EC" font-family="JetBrains Mono" font-size="8">LEDGER</text>
+    </svg>
+    <div class="pub-plate-metric"><span>Edge Throughput</span><strong>1,200 sent/s</strong></div>
+  </div>
+) : (
+  <div class="pub-plate plate-eieai">
+    <div class="pub-plate-top"><span>{venueTag}</span><span>{year}</span></div>
+    <svg viewBox="0 0 280 92" class="pub-plate-svg" aria-hidden="true">
+      <rect x="24" y="22" width="232" height="48" fill="none" stroke="rgba(246,243,236,0.5)" stroke-width="1.2" />
+      <text x="140" y="50" text-anchor="middle" fill="#F6F3EC" font-family="Newsreader, Georgia, serif" font-size="14">{id.toUpperCase()}</text>
+    </svg>
+    <div class="pub-plate-metric"><span>{statusLabel}</span><strong>DOI</strong></div>
+  </div>
+)}

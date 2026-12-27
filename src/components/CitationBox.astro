@@ -1,0 +1,44 @@
+---
+interface Props {
+  bibtex: string;
+  apa: string;
+  ris: string;
+}
+const { bibtex, apa, ris } = Astro.props;
+const citeData = JSON.stringify({ bibtex, apa, ris });
+---
+<div class="cite-tabs" role="tablist">
+  <button type="button" class="cite-tab active" data-cite-fmt="bibtex">BibTeX</button>
+  <button type="button" class="cite-tab" data-cite-fmt="apa">APA</button>
+  <button type="button" class="cite-tab" data-cite-fmt="ris">RIS</button>
+</div>
+<div class="cite-box">
+  <button type="button" class="cite-copy-btn" id="static-copy-cite">Copy</button>
+  <span id="static-cite-content">{bibtex || apa}</span>
+</div>
+<script is:inline define:vars={{ citeData }}>
+(function () {
+  var DATA = JSON.parse(citeData);
+  var out = document.getElementById('static-cite-content');
+  var btn = document.getElementById('static-copy-cite');
+  document.querySelectorAll('.cite-tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.cite-tab').forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      if (out) out.textContent = DATA[t.getAttribute('data-cite-fmt')] || '';
+    });
+  });
+  if (btn && out) {
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(out.textContent).then(function () {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1700);
+      });
+    });
+  }
+})();
+</script>

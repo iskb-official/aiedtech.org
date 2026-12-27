@@ -1,0 +1,202 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CitationBox from './CitationBox.astro';
+
+interface Props {
+  entry: CollectionEntry<'publications'>;
+}
+
+const { entry } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+
+const pageUrl = `https://aiedtech.forum/${p.routeSection}/${p.slug}.html`;
+const risType = p.category === 'conference' ? 'CONF' : 'JOUR';
+const yrMatch = String(p.date || p.year || '').match(/\d{4}/);
+const risLines = [
+  `TY  - ${risType}`,
+  `TI  - ${p.title}`,
+  ...p.authors.map((a) => `AU  - ${a}`),
+  ...(yrMatch ? [`PY  - ${yrMatch[0]}`] : []),
+  `JO  - ${p.venue}`,
+  ...(p.doi ? [`DO  - ${p.doi}`] : []),
+  ...(p.publisherUrl ? [`UR  - ${p.publisherUrl}`] : []),
+  'ER  - ',
+];
+const risText = risLines.join('\n');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: p.title,
+  author: p.authors.map((a) => ({ '@type': 'Person', name: a })),
+  datePublished: p.citationMeta?.publicationDate || p.date || p.year,
+  publisher: { '@type': 'Organization', name: p.citationMeta?.publisher || p.venue },
+  ...(p.doi ? { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi }, sameAs: `https://doi.org/${p.doi}` } : {}),
+  url: pageUrl,
+  keywords: p.keywords,
+  abstract: p.summary,
+  ...(p.pdf ? { encoding: { '@type': 'MediaObject', contentUrl: `https://aiedtech.forum/${p.pdf}`, encodingFormat: 'application/pdf' } } : {}),
+};
+
+function authorHref(name: string): string {
+  if (/Hasan/i.test(name)) return '../shakib.html';
+  if (/Jabe|Mosaddeka/i.test(name)) return '../jabe.html';
+  if (/Pirzado/i.test(name)) return '../pirzado.html';
+  return '';
+}
+
+const pdfHref = p.pdf ? `../${p.pdf}` : '';
+const supHref = p.supplementPdf ? `../${p.supplementPdf}` : '';
+const previewHref = p.routeSection === 'news' && p.image ? `../${p.image}` : '';
+const titleEnc = encodeURIComponent(p.title);
+const urlEnc = encodeURIComponent(pageUrl);
+const cm = p.citationMeta;
+---
+<BaseLayout
+  title={`${p.title} — AIEDTech Research Forum`}
+  description={p.summary}
+  canonical={pageUrl}
+  activeNav="research"
+  base="../"
+  ogType="article"
+>
+  <Fragment slot="head">
+    <meta name="citation_title" content={p.title} />
+    {(cm?.authorFull || p.authors).map((a) => <meta name="citation_author" content={a} />)}
+    {cm?.publicationDate && <meta name="citation_publication_date" content={cm.publicationDate} />}
+    {cm?.journalTitle && <meta name="citation_journal_title" content={cm.journalTitle} />}
+    {cm?.conferenceTitle && <meta name="citation_conference_title" content={cm.conferenceTitle} />}
+    {cm?.volume && <meta name="citation_volume" content={cm.volume} />}
+    {cm?.issue && <meta name="citation_issue" content={cm.issue} />}
+    {cm?.firstpage && <meta name="citation_firstpage" content={cm.firstpage} />}
+    {cm?.publisher && <meta name="citation_publisher" content={cm.publisher} />}
+    {cm?.issn && <meta name="citation_issn" content={cm.issn} />}
+    {p.doi && <meta name="citation_doi" content={p.doi} />}
+    {p.pdf && <meta name="citation_pdf_url" content={`https://aiedtech.forum/${p.pdf}`} />}
+    <meta name="citation_abstract_html_url" content={pageUrl} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div class="breadcrumb-bar">
+    <a href="../publications.html">&larr; Back to Publications Index</a>
+    <span style="color:var(--muted);">RECORD · {p.id.toUpperCase()}</span>
+  </div>
+
+  <article class="paper-frame" itemscope itemtype="https://schema.org/ScholarlyArticle">
+    <div class="paper-top-strip">
+      <span>STATUS: <strong>{p.statusLabel}</strong></span>
+      <span>{p.year}</span>
+    </div>
+    <header class="paper-header-block">
+      <h1 itemprop="headline">{p.title}</h1>
+      <div class="paper-authors-line">
+        {p.authors.map((a, idx) => {
+          const href = authorHref(a);
+          return (
+            <>
+              {idx > 0 && ', '}
+              {href ? <a href={href}>{a}</a> : a}
+            </>
+          );
+        })}
+      </div>
+      <div class="paper-venue-line">Venue: <strong>{p.venue}</strong></div>
+      {p.doi && (
+        <div class="paper-doi-pill">
+          DOI: <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">{p.doi}</a>
+        </div>
+      )}
+    </header>
+
+    <div class="paper-split">
+      <div class="paper-main-col">
+        <span class="sec-kicker">Abstract &amp; Summary</span>
+        <h2>Abstract</h2>
+        <div itemprop="abstract" class="paper-abstract-md">
+          <Content />
+        </div>
+
+        <span class="sec-kicker">Indexing Terms</span>
+        <h2>Keywords</h2>
+        <div class="keywords-wrap" itemprop="keywords">
+          {p.keywords.map((k) => <span class="kw-chip">{k}</span>)}
+        </div>
+
+        <span class="sec-kicker">Export Reference</span>
+        <h2>Cite This Work</h2>
+        <CitationBox bibtex={p.bibtex} apa={p.apa} ris={risText} />
+      </div>
+
+      <aside class="paper-rail-col" aria-label="Paper Actions">
+        <div class="rail-card">
+          <span class="sec-kicker">Full Text &amp; Links</span>
+          <h3>Access Publication</h3>
+          {pdfHref && (
+            <a href={pdfHref} target="_blank" rel="noopener noreferrer" class="ed-btn-solid">
+              <i class="fas fa-file-pdf"></i> Read Full PDF
+            </a>
+          )}
+          {supHref && (
+            <a href={supHref} target="_blank" rel="noopener noreferrer" class="ed-btn-outline">
+              <i class="fas fa-table"></i> Supplement PDF
+            </a>
+          )}
+          {p.publisherUrl && (
+            <a href={p.publisherUrl} target="_blank" rel="noopener noreferrer" class="ed-btn-outline">
+              <i class="fas fa-external-link-alt"></i> {p.doi.includes('1109') ? 'IEEE Xplore / DOI' : 'Publisher Site'}
+            </a>
+          )}
+          {p.codeUrl && (
+            <a href={p.codeUrl} target="_blank" rel="noopener noreferrer" class="ed-btn-outline">
+              <i class="fab fa-github"></i> Code Repository
+            </a>
+          )}
+          {!pdfHref && !p.publisherUrl && !p.codeUrl && (
+            <p style="font-family:var(--mono); font-size:0.76rem; color:var(--muted);">Manuscript currently under peer review.</p>
+          )}
+        </div>
+
+        {previewHref && (
+          <div class="rail-card">
+            <span class="sec-kicker">Visual Plate</span>
+            <h3>Paper Preview</h3>
+            <div class="preview-plate"><img src={previewHref} alt={p.title} loading="lazy" /></div>
+          </div>
+        )}
+
+        {p.journalMetricsHtml && (
+          <div class="rail-card">
+            <span class="sec-kicker">Indexing</span>
+            <h3>Journal Metrics</h3>
+            <div class="metrics-stack" set:html={p.journalMetricsHtml} />
+          </div>
+        )}
+
+        <div class="rail-card">
+          <span class="sec-kicker">Dissemination</span>
+          <h3>Share This Work</h3>
+          <div class="share-row">
+            <a href={`https://twitter.com/intent/tweet?text=${titleEnc}&url=${urlEnc}`} target="_blank" rel="noopener noreferrer" class="share-chip"><i class="fab fa-twitter"></i> X</a>
+            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${urlEnc}`} target="_blank" rel="noopener noreferrer" class="share-chip"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href={`mailto:?subject=${titleEnc}&body=${urlEnc}`} class="share-chip"><i class="fas fa-envelope"></i> Email</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .paper-abstract-md p {
+    font-size: 1rem;
+    line-height: 1.82;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+    max-width: 68ch;
+  }
+  .paper-abstract-md p:last-child {
+    margin-bottom: 2.1rem;
+  }
+</style>

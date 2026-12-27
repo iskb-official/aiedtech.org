@@ -1,0 +1,27 @@
+---
+id: "ahmed"
+name: "Awais Ahmed"
+altName: ""
+tier: "collaborator"
+order: 4
+role: "Co-Author & Collaborator"
+institution: "China West Normal University (CWNU)"
+program: "Computer Science & Edge AI"
+location: "Nanchong, Sichuan, China"
+email: ""
+orcid: ""
+scholar: ""
+github: ""
+linkedin: ""
+badges: ["Computer Science", "Edge AI & IoT"]
+photo: ""
+monogram: "AA"
+monogramStyle: "background:linear-gradient(135deg,#28384D 0%,#141C26 100%);"
+focusAreas: "Sensors 2025 & 2026 · JKSU-CIS 2026 · IEEE ISCTT 2025"
+profileUrl: ""
+bioUrl: ""
+zhUrl: ""
+cvPdf: "assets/AAhmed.pdf"
+cvZhPdf: ""
+summary: "Computer Science researcher collaborating on Adaptive Lab Mentor (ALM), Pedagogy-in-the-Loop, blockchain-based emotion analytics, and embedded computer vision systems."
+---

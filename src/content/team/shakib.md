@@ -1,0 +1,27 @@
+---
+id: "shakib"
+name: "Md Shakib Hasan"
+altName: "韩文韬"
+tier: "core"
+order: 1
+role: "M.S. Student & Lead Researcher"
+institution: "Central China Normal University (CCNU)"
+program: "M.S. in Computer Technology (Faculty of AI in Education)"
+location: "Wuhan, Hubei, China"
+email: "shakib@mails.ccnu.edu.cn"
+orcid: "https://orcid.org/0009-0005-1243-074X"
+scholar: "https://scholar.google.com/citations?user=vh29N4oAAAAJ&hl=en"
+github: "https://github.com/iskb-official"
+linkedin: "https://www.linkedin.com/in/iskb/"
+badges: ["IEEE Student"]
+photo: "images/Photo.jpg"
+monogram: ""
+monogramStyle: ""
+focusAreas: "Neuro-Symbolic AI · StrucIn-X · Edge IoT Diagnostics · Z3 Guardrails"
+profileUrl: "shakib.html"
+bioUrl: "bioshakib.html"
+zhUrl: "shakibcn.html"
+cvPdf: "assets/CV.pdf"
+cvZhPdf: "assets/CV_Chinese.pdf"
+summary: "First-year Master’s student majoring in Computer Technology within the Faculty of Artificial Intelligence in Education. Focuses on multimodal semantic grounding, Neuro-Symbolic Didactic Transposition (NSDT), Explainable AI (XAI), and atomic skill failure diagnosis."
+---
