@@ -43,9 +43,10 @@
         {
             type: "Researcher • Profile",
             title: "Aiman Iftikhar — Junior Research Member",
-            meta: "M.S. in Computer Science • Central China Normal University (CCNU) • AI, HCI, VR & ASD Support",
-            keywords: "aiman iftikhar junior research member ccnu computer science hci vr asd autism edtech",
-            url: BASE + "aiman.html"
+            meta: "M.Sc. in Computer Technology • Central China Normal University (CCNU) • AI, HCI, VR & ASD Support",
+            keywords: "aiman iftikhar junior research member ccnu computer technology hci vr asd autism edtech",
+            url: BASE + "aiman.html",
+            pdf: BASE + "assets/aiman_cv.pdf"
         },
         {
             type: "Collaborator • CV",
@@ -59,7 +60,7 @@
             type: "Page",
             title: "About AIEDTech Research Forum",
             meta: "Charter, institutional hubs (CCNU & CWNU), and IEEE affiliations",
-            keywords: "about mission vision ccnu ican ieee",
+            keywords: "about mission vision ccnu ieee",
             url: BASE + "about.html"
         },
         {
@@ -80,7 +81,7 @@
             type: "Page",
             title: "Frequently Asked Questions (FAQs)",
             meta: "Research scope, open-source datasets, and student participation",
-            keywords: "faq questions help datasets ican",
+            keywords: "faq questions help datasets",
             url: BASE + "faqs.html"
         }
     ];

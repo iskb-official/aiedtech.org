@@ -55,6 +55,19 @@
             url: "jabe.html",
             publisherUrl: "https://orcid.org/0009-0000-1686-3765"
         },
+        "assets/aiman_cv.pdf": {
+            badge: "CV",
+            statusLabel: "Curriculum Vitae",
+            id: "CV-AIMAN",
+            title: "Aiman Iftikhar — Curriculum Vitae",
+            authors: ["Aiman Iftikhar"],
+            year: "2026",
+            venue: "Central China Normal University (CCNU), Wuhan",
+            summary: "Junior Research Member dossier covering AI, Human-Computer Interaction (HCI), Virtual Reality (VR), visual attention, and adaptive educational technologies for children with ASD.",
+            keywordsList: ["AI", "HCI", "Virtual Reality", "ASD Support", "ORCID: 0009-0002-5243-5500"],
+            url: "aiman.html",
+            publisherUrl: "https://orcid.org/0009-0002-5243-5500"
+        },
         "assets/pirzado.pdf": {
             badge: "CV",
             statusLabel: "Curriculum Vitae",

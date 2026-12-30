@@ -285,7 +285,7 @@
         "Research Collaboration & Co-Authorship": "科研合作与共同署名",
         "Dataset & Code Repository Access": "数据集与代码仓库申请",
         "Framework Implementation (ALM / StrucIn-X / NSDT)": "框架部署与应用（ALM / StrucIn-X / NSDT）",
-        "Student & ICAN Network Inquiry": "学生加入与 ICAN 协会咨询",
+        "Student & Research Group Inquiry": "学生加入与研究团队咨询",
         "General / Media Inquiry": "综合与媒体咨询",
         "Message *": "留言内容 *",
         "Send Message": "发送消息",
