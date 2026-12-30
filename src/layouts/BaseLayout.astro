@@ -60,7 +60,7 @@ const navItems = langZh
   <title>{title}</title>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script is:inline>(function(){try{if(localStorage.getItem("aiedtech-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  <script is:inline>(function(){try{if(localStorage.getItem("aiedtech-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");var p=new URLSearchParams(location.search).get("lang");var l=p==="zh"||p==="en"?p:localStorage.getItem("aiedtech-lang");if(p==="zh"||p==="en")localStorage.setItem("aiedtech-lang",p);if(!l&&(navigator.language||"").toLowerCase().indexOf("zh")===0)l="zh";if(l==="zh"||document.documentElement.lang.indexOf("zh")===0)document.documentElement.setAttribute("data-lang","zh");}catch(e){}})();</script>
   {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow" />}
   <meta name="description" content={description} />
   {canonical && <link rel="canonical" href={canonical} />}
@@ -122,6 +122,14 @@ const navItems = langZh
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
           <span class="theme-btn-label">Dark</span>
+        </button>
+        <button type="button" id="nav-lang-toggle" class="lang-toggle-btn" aria-label="Switch to Chinese / 切换中文" title="切换中文 / Switch Language" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8" />
+            <path d="M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18" />
+          </svg>
+          <span class="lang-btn-label">{langZh ? 'EN' : '中文'}</span>
         </button>
         <button type="button" class="hamburger-btn" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
           <span></span>
@@ -228,6 +236,7 @@ const navItems = langZh
   <script is:inline src={`${base}assets/js/lab-pdf-viewer.js`} defer></script>
   {includeGraph && <script is:inline src={`${base}assets/js/lab-graph.js`} defer></script>}
   {includeSandbox && <script is:inline src={`${base}assets/js/lab-sandbox.js`} defer></script>}
+  <script is:inline src={`${base}assets/js/lab-i18n.js`} defer></script>
   <slot name="scripts" />
 </body>
 </html>

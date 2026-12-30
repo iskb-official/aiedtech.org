@@ -8,7 +8,7 @@ import BrandMark from '../components/BrandMark.astro';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, follow" />
-  <script is:inline>(function(){try{if(localStorage.getItem("aiedtech-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  <script is:inline>(function(){try{if(localStorage.getItem("aiedtech-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");var p=new URLSearchParams(location.search).get("lang");var l=p==="zh"||p==="en"?p:localStorage.getItem("aiedtech-lang");if(p==="zh"||p==="en")localStorage.setItem("aiedtech-lang",p);if(!l&&(navigator.language||"").toLowerCase().indexOf("zh")===0)l="zh";if(l==="zh")document.documentElement.setAttribute("data-lang","zh");}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -41,6 +41,14 @@ import BrandMark from '../components/BrandMark.astro';
         <button type="button" id="reader-theme-toggle" class="pdf-tool-btn reader-theme-btn" aria-label="Toggle color theme" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="pdf-btn-text-desktop">Dark</span>
+        </button>
+        <button type="button" id="reader-lang-toggle" class="pdf-tool-btn reader-lang-btn" aria-label="Switch to Chinese / 切换中文" title="切换中文 / Switch Language" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8" />
+            <path d="M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18" />
+          </svg>
+          <span class="lang-btn-label">中文</span>
         </button>
       </div>
     </header>
@@ -79,5 +87,6 @@ import BrandMark from '../components/BrandMark.astro';
   </div>
 
   <script is:inline src="assets/js/lab-reader.js" defer></script>
+  <script is:inline src="assets/js/lab-i18n.js" defer></script>
 </body>
 </html>

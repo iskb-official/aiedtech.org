@@ -1911,7 +1911,14 @@ html[data-theme="dark"] .pdf-stage { background: #0B0E13; }
     .pdf-toolbar-left { gap: 0.4rem; }
     .reader-brand-link,
     .pdf-doc-badge { display: none; }
-    .pdf-doc-title { font-size: 0.86rem; }
+    .reader-lang-btn svg { display: none; }
+    .reader-lang-btn {
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", var(--mono);
+        font-size: 0.69rem;
+        padding: 0.35rem 0.48rem;
+    }
+    .pdf-toolbar-right { gap: 0.3rem; }
+    .pdf-doc-title { font-size: 0.84rem; }
     .pdf-btn-text-desktop { display: none; }
     .pdf-tool-btn {
         min-height: 36px;

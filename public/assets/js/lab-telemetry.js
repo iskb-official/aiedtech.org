@@ -17,12 +17,21 @@
     const SUN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
     const MOON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 
+    function isZhMode() {
+        return document.documentElement.getAttribute("data-lang") === "zh" ||
+            (document.documentElement.getAttribute("lang") || "").toLowerCase().indexOf("zh") === 0;
+    }
+
     function updateToggleUI(btn) {
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const zh = isZhMode();
+        const label = isDark ? (zh ? "纸感" : "Paper") : (zh ? "深色" : "Dark");
         btn.innerHTML = isDark
-            ? `${SUN_SVG}<span class="theme-btn-label">Paper</span>`
-            : `${MOON_SVG}<span class="theme-btn-label">Dark</span>`;
-        btn.setAttribute("title", isDark ? "Switch to Archival Ivory Mode" : "Switch to Obsidian Dark Mode");
+            ? `${SUN_SVG}<span class="theme-btn-label">${label}</span>`
+            : `${MOON_SVG}<span class="theme-btn-label">${label}</span>`;
+        btn.setAttribute("title", isDark
+            ? (zh ? "切换至典藏纸感模式" : "Switch to Archival Ivory Mode")
+            : (zh ? "切换至曜石深色模式" : "Switch to Obsidian Dark Mode"));
         btn.setAttribute("aria-pressed", isDark ? "true" : "false");
     }
 
@@ -40,6 +49,9 @@
                 document.documentElement.setAttribute("data-theme", "dark");
                 try { localStorage.setItem(STORAGE_KEY, "dark"); } catch (e) {}
             }
+            updateToggleUI(btn);
+        });
+        document.addEventListener("aiedtech:langchange", function () {
             updateToggleUI(btn);
         });
     }

@@ -174,15 +174,23 @@
         document.body.removeChild(ta);
     }
 
+    function isZhMode() {
+        return document.documentElement.getAttribute("data-lang") === "zh";
+    }
+
     function updateThemeBtn() {
         const btn = document.getElementById("reader-theme-toggle");
         if (!btn) return;
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const zh = isZhMode();
+        const label = isDark ? (zh ? "纸感" : "Paper") : (zh ? "深色" : "Dark");
         btn.innerHTML = isDark
-            ? SUN_SVG + '<span class="pdf-btn-text-desktop">Paper</span>'
-            : MOON_SVG + '<span class="pdf-btn-text-desktop">Dark</span>';
+            ? SUN_SVG + '<span class="pdf-btn-text-desktop">' + label + '</span>'
+            : MOON_SVG + '<span class="pdf-btn-text-desktop">' + label + '</span>';
         btn.setAttribute("aria-pressed", isDark ? "true" : "false");
-        btn.setAttribute("title", isDark ? "Switch to Archival Ivory Mode" : "Switch to Obsidian Dark Mode");
+        btn.setAttribute("title", isDark
+            ? (zh ? "切换至典藏纸感模式" : "Switch to Archival Ivory Mode")
+            : (zh ? "切换至曜石深色模式" : "Switch to Obsidian Dark Mode"));
     }
 
     function bindThemeToggle() {
@@ -200,6 +208,7 @@
             }
             updateThemeBtn();
         });
+        document.addEventListener("aiedtech:langchange", updateThemeBtn);
     }
 
     function bindBackButton(fallbackUrl) {
