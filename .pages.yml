@@ -1,4 +1,8 @@
 media:
+  - name: public
+    label: All Public Files
+    input: public
+    output: /
   - name: papers
     label: Paper PDFs & Previews
     input: public/papers
@@ -89,21 +93,52 @@ content:
       - name: authorKeys
         label: Link to Lab CV Pages
         type: select
-        multiple: true
         options:
+          multiple: true
           values: [shakib, jabe, pirzado, ahmed]
       - { name: venue, label: Venue / Journal / Conference, type: string, required: true }
       - { name: doi, label: DOI (without https://doi.org/), type: string }
       - { name: publisherUrl, label: Publisher / External URL, type: string }
-      - { name: pdf, label: PDF Path (e.g. papers/my-paper.pdf), type: string }
-      - { name: supplementPdf, label: Supplement PDF Path, type: string }
+      - name: pdf
+        label: Paper PDF
+        type: file
+        options:
+          media: public
+          path: public/papers
+          extensions: [pdf]
+      - name: supplementPdf
+        label: Supplement PDF (optional)
+        type: file
+        options:
+          media: public
+          path: public/papers
+          extensions: [pdf]
       - { name: codeUrl, label: GitHub Repository URL, type: string }
-      - { name: image, label: Preview Image Path (for news pages), type: string }
+      - name: image
+        label: Preview Image (optional)
+        type: image
+        options:
+          media: public
+          path: public/papers
       - { name: venueTag, label: Short Venue Tag, type: string, description: "e.g., IEEE IEIR • 2026" }
       - { name: summary, label: Short Summary (for Home & Listings), type: text, required: true }
       - { name: keywords, label: Keywords, type: string, list: true }
       - { name: apa, label: APA Citation, type: text }
       - { name: bibtex, label: BibTeX Entry, type: text }
+      - { name: journalMetricsHtml, label: Journal Metrics HTML (optional), type: text }
+      - name: citationMeta
+        label: Google Scholar Metadata (optional)
+        type: object
+        fields:
+          - { name: publicationDate, label: Publication Date (YYYY/MM/DD), type: string }
+          - { name: journalTitle, label: Journal Title, type: string }
+          - { name: conferenceTitle, label: Conference Title, type: string }
+          - { name: volume, label: Volume, type: string }
+          - { name: issue, label: Issue, type: string }
+          - { name: firstpage, label: First Page / Article No., type: string }
+          - { name: publisher, label: Publisher, type: string }
+          - { name: issn, label: ISSN, type: string }
+          - { name: authorFull, label: Full Author Names (Last, First), type: string, list: true }
       - { name: body, label: Full Abstract (Markdown), type: rich-text }
 
   - name: team
@@ -138,14 +173,31 @@ content:
       - { name: github, label: GitHub URL, type: string }
       - { name: linkedin, label: LinkedIn URL, type: string }
       - { name: badges, label: Profile Badges, type: string, list: true }
-      - { name: photo, label: Photo Path (e.g. images/Photo.jpg), type: string }
+      - name: photo
+        label: Photo (optional)
+        type: image
+        options:
+          media: public
+          path: public/images
       - { name: monogram, label: Monogram (if no photo), type: string }
       - { name: focusAreas, label: Focus Areas / Joint Works, type: string }
       - { name: profileUrl, label: HTML Profile URL (e.g. shakib.html), type: string }
       - { name: bioUrl, label: Biography URL, type: string }
       - { name: zhUrl, label: Chinese CV URL, type: string }
-      - { name: cvPdf, label: English CV PDF Path, type: string }
-      - { name: cvZhPdf, label: Chinese CV PDF Path, type: string }
+      - name: cvPdf
+        label: English CV PDF (optional)
+        type: file
+        options:
+          media: public
+          path: public/assets
+          extensions: [pdf]
+      - name: cvZhPdf
+        label: Chinese CV PDF (optional)
+        type: file
+        options:
+          media: public
+          path: public/assets
+          extensions: [pdf]
       - { name: summary, label: Short Bio, type: text, required: true }
 
   - name: milestones
