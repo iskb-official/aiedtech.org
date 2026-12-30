@@ -1185,6 +1185,13 @@ body.reader-body::before { display: none; }
 .reader-brand-link:hover { color: var(--accent); }
 .reader-back-btn { flex-shrink: 0; }
 .reader-theme-btn { flex-shrink: 0; }
+.reader-lang-btn {
+    flex-shrink: 0;
+    min-width: 36px;
+    padding: 0.32rem 0.5rem;
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", var(--mono);
+    font-size: 0.7rem;
+}
 .pdf-dock[hidden] { display: none; }
 
 /* Header bar */
@@ -1911,11 +1918,10 @@ html[data-theme="dark"] .pdf-stage { background: #0B0E13; }
     .pdf-toolbar-left { gap: 0.4rem; }
     .reader-brand-link,
     .pdf-doc-badge { display: none; }
-    .reader-lang-btn svg { display: none; }
     .reader-lang-btn {
-        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", var(--mono);
-        font-size: 0.69rem;
-        padding: 0.35rem 0.48rem;
+        min-width: 34px;
+        padding: 0.3rem 0.42rem;
+        font-size: 0.68rem;
     }
     .pdf-toolbar-right { gap: 0.3rem; }
     .pdf-doc-title { font-size: 0.84rem; }

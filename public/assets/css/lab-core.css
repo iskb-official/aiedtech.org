@@ -482,6 +482,12 @@ html[data-theme="dark"] .lab-header.is-scrolled {
     flex-shrink: 0;
 }
 .lang-toggle-btn {
+    height: 34px;
+    min-width: 36px;
+    padding: 0 0.48rem;
+    gap: 0;
+    justify-content: center;
+    font-size: 0.7rem;
     font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", var(--mono);
     letter-spacing: 0.02em;
 }
@@ -804,12 +810,10 @@ html[data-lang="zh"] {
         padding: 0 0.55rem;
     }
     .lang-toggle-btn {
-        padding: 0 0.5rem;
-        gap: 0.28rem;
-        font-size: 0.7rem;
-    }
-    .lang-toggle-btn svg {
-        display: none;
+        height: 34px;
+        min-width: 34px;
+        padding: 0 0.4rem;
+        font-size: 0.68rem;
     }
     .lab-header-inner {
         gap: 0.65rem;
