@@ -2140,10 +2140,25 @@ a.badge-chip:hover {
         flex-direction: row;
         align-items: center;
     }
-    .cv-portrait-col { max-height: 300px; }
     .cv-archive-row { grid-template-columns: 1fr 1fr; }
     .cv-archive-row.header-row { display: none; }
     .cv-archive-cell { border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 680px) {
+    .dossier-top, .profile-head {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+    .dossier-portrait, .profile-photo {
+        width: 200px;
+        height: 200px;
+        aspect-ratio: 1 / 1;
+        margin: 1.35rem auto 0;
+        border: 1px solid var(--rule);
+    }
+    .dossier-header, .profile-meta {
+        width: 100%;
+    }
 }
 @media (max-width: 600px) {
     .hero-main-col, .hero-side-col, .about-hero-main, .about-hero-sidebar,
@@ -2164,20 +2179,6 @@ a.badge-chip:hover {
     }
     .bench-cell:last-child, .tally-cell:last-child, .cv-meta-cell:last-child,
     .program-cell:last-child, .cv-archive-cell:last-child { border-bottom: none; }
-    .dossier-top, .profile-head {
-        grid-template-columns: 1fr;
-        justify-items: center;
-    }
-    .dossier-portrait, .profile-photo {
-        width: 200px;
-        height: 200px;
-        aspect-ratio: 1 / 1;
-        margin: 1.35rem auto 0;
-        border: 1px solid var(--rule);
-    }
-    .dossier-header, .profile-meta {
-        width: 100%;
-    }
     .bio-gallery { grid-template-columns: 1fr; }
     .bib-search-box { min-width: 100%; flex: 1 1 100%; }
 }
