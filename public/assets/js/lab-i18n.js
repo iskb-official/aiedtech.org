@@ -214,6 +214,7 @@
         "Email:": "邮箱：",
         "M.S. Student & Lead Researcher": "硕士研究生 · 首席研究员",
         "B.S. Student & Researcher": "本科生 · 研究员",
+        "Junior Research Member": "初级研究员",
         "Ph.D. Student & Collaborator": "博士研究生 · 合作学者",
         "Co-Author & Collaborator": "合作作者与学者",
         "Tecnológico de Monterrey, Mexico": "墨西哥蒙特雷理工学院",

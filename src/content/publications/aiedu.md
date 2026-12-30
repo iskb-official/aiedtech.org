@@ -13,7 +13,7 @@ featuredShowcase: false
 feedCategory: "journal"
 title: "A Century of Educational Technology from Standardization to Co-Creation and the Epistemological Rupture of Artificial Intelligence"
 authors: ["Hasan, M. S.", "Jabe, M. M. N.", "Bandaso, T. D.", "Iftikhar, A.", "Rathore, S.", "Akther, M. S."]
-authorKeys: ["shakib", "jabe"]
+authorKeys: ["shakib", "jabe", "aiman"]
 venue: "Under Review at Discover Education (Springer Nature)"
 doi: ""
 publisherUrl: ""

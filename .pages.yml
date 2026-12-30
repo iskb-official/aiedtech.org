@@ -95,7 +95,7 @@ content:
         type: select
         options:
           multiple: true
-          values: [shakib, jabe, pirzado, ahmed]
+          values: [shakib, jabe, aiman, pirzado, ahmed]
       - { name: venue, label: Venue / Journal / Conference, type: string, required: true }
       - { name: doi, label: DOI (without https://doi.org/), type: string }
       - { name: publisherUrl, label: Publisher / External URL, type: string }

@@ -17,6 +17,7 @@ export const GET: APIRoute = async ({ site }) => {
     { loc: `${origin}/bioshakib.html`, priority: '0.8', freq: 'monthly', lastmod: today },
     { loc: `${origin}/shakibcn.html`, priority: '0.8', freq: 'monthly', lastmod: today },
     { loc: `${origin}/jabe.html`, priority: '0.8', freq: 'monthly', lastmod: today },
+    { loc: `${origin}/aiman.html`, priority: '0.8', freq: 'monthly', lastmod: today },
     { loc: `${origin}/pirzado.html`, priority: '0.7', freq: 'monthly', lastmod: today },
     { loc: `${origin}/faqs.html`, priority: '0.5', freq: 'monthly', lastmod: today },
     { loc: `${origin}/dmca.html`, priority: '0.3', freq: 'yearly', lastmod: today },

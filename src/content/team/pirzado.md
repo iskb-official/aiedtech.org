@@ -3,7 +3,7 @@ id: "pirzado"
 name: "Farman Ali Pirzado"
 altName: ""
 tier: "collaborator"
-order: 3
+order: 4
 role: "Ph.D. Student & Collaborator"
 institution: "Tecnológico de Monterrey, Mexico"
 program: "Ph.D. in Educational Technology"

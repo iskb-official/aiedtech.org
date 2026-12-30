@@ -109,6 +109,7 @@
         const s = String(name || "");
         if (/Hasan|韩文韬/i.test(s)) return "shakib.html";
         if (/Jabe|Mosaddeka/i.test(s)) return "jabe.html";
+        if (/Iftikhar|Aiman/i.test(s)) return "aiman.html";
         if (/Pirzado/i.test(s)) return "pirzado.html";
         return "";
     }

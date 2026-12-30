@@ -41,6 +41,13 @@
             pdf: BASE + "assets/Jabe.pdf"
         },
         {
+            type: "Researcher • Profile",
+            title: "Aiman Iftikhar — Junior Research Member",
+            meta: "M.S. in Computer Science • Central China Normal University (CCNU) • AI, HCI, VR & ASD Support",
+            keywords: "aiman iftikhar junior research member ccnu computer science hci vr asd autism edtech",
+            url: BASE + "aiman.html"
+        },
+        {
             type: "Collaborator • CV",
             title: "Farman Ali Pirzado — Curriculum Vitae",
             meta: "Ph.D. Student & Researcher • Tecnológico de Monterrey",

@@ -1,0 +1,207 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pubs = (await getCollection('publications'))
+  .filter((p) => p.data.authorKeys.includes('aiman'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+function buildRIS(p: typeof pubs[number]['data']): string {
+  const ty = p.category === 'conference' ? 'CONF' : p.category === 'software' ? 'COMP' : 'JOUR';
+  const ym = String(p.date || p.year || '').match(/\d{4}/);
+  return [
+    `TY  - ${ty}`,
+    `TI  - ${p.title}`,
+    ...p.authors.map((a) => `AU  - ${a}`),
+    ...(ym ? [`PY  - ${ym[0]}`] : []),
+    `JO  - ${p.venue}`,
+    ...(p.doi ? [`DO  - ${p.doi}`] : []),
+    ...(p.publisherUrl ? [`UR  - ${p.publisherUrl}`] : []),
+    'ER  - ',
+  ].join('\n');
+}
+
+function badgeClass(category: string): string {
+  if (category === 'conference') return 'badge-conf';
+  if (category === 'review' || category === 'preprint') return 'badge-rev';
+  return 'badge-pub';
+}
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Aiman Iftikhar',
+  jobTitle: 'Junior Research Member',
+  url: 'https://aiedtech.org/aiman.html',
+  image: 'https://aiedtech.org/images/Aiman.png',
+  affiliation: {
+    '@type': 'ResearchOrganization',
+    name: 'AIEDTech Research Forum',
+    parentOrganization: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Central China Normal University',
+    },
+  },
+};
+---
+<BaseLayout
+  title="Aiman Iftikhar — Researcher Profile | AIEDTech Research Forum"
+  description="Aiman Iftikhar is a Junior Research Member at the AIEDTech Research Forum and M.S. student in Computer Science at Central China Normal University (CCNU), researching AI, HCI, VR, and adaptive educational technologies for children with ASD."
+  canonical="https://aiedtech.org/aiman.html"
+  activeNav="profiles"
+  includeProfilesCss={true}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  </Fragment>
+
+  <header class="cv-masthead">
+    <div class="masthead-bar">
+      <span><span class="masthead-dot"></span><strong>RESEARCHER PROFILE · JUNIOR RESEARCH MEMBER</strong></span>
+      <span>CENTRAL CHINA NORMAL UNIVERSITY · WUHAN</span>
+    </div>
+    <div class="cv-hero-grid">
+      <div class="cv-portrait-col">
+        <img src="images/Aiman.png" alt="Aiman Iftikhar" style="object-position: center top;" />
+      </div>
+      <div class="cv-bio-col">
+        <div class="cv-id-block">
+          <span class="cv-role-tag">Junior Research Member</span>
+          <h1>Aiman Iftikhar</h1>
+          <p class="cv-summary">
+            Aiman Iftikhar received the Bachelor’s degree in Computer Science in 2023. She is currently pursuing a Master’s degree in Computer Science at Central China Normal University (CCNU), Wuhan, China. Her research interests include Artificial Intelligence (AI), Human-Computer Interaction (HCI), Virtual Reality (VR), and educational technology, with a focus on exploring technology-driven approaches to improve learning experiences and support children with Autism Spectrum Disorder (ASD).
+          </p>
+        </div>
+        <div class="cv-actions">
+          <a href="contact.html" class="btn-primary"><i class="fas fa-envelope"></i> Contact Lab</a>
+          <a href="team.html" class="btn-secondary">Research Team</a>
+          <a href="publications.html" class="btn-secondary">Publications</a>
+        </div>
+      </div>
+    </div>
+    <div class="cv-meta-strip">
+      <div class="cv-meta-cell"><strong>Institution</strong>Central China Normal University</div>
+      <div class="cv-meta-cell"><strong>Program</strong>M.S. in Computer Science</div>
+      <div class="cv-meta-cell"><strong>Location</strong>Wuhan, Hubei, China</div>
+      <div class="cv-meta-cell"><strong>Focus</strong>AI · HCI · VR · ASD Support</div>
+    </div>
+  </header>
+
+  <section class="cv-section reveal" aria-labelledby="edu-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">I.</span> Academic Record</span>
+        <h2 id="edu-heading">Education</h2>
+      </div>
+    </div>
+    <div class="ledger-box">
+      <div class="ledger-row">
+        <div class="ledger-date">Present<br /><span>Wuhan, China</span></div>
+        <div class="ledger-content">
+          <h3>M.S. in Computer Science</h3>
+          <div class="ledger-org"><a href="https://www.ccnu.edu.cn/" target="_blank" rel="noopener noreferrer">Central China Normal University (CCNU)</a></div>
+          <div class="ledger-details"><strong>Focus:</strong> Artificial Intelligence (AI), Human-Computer Interaction (HCI), Virtual Reality (VR), and adaptive educational technologies supporting inclusive learning.</div>
+        </div>
+      </div>
+      <div class="ledger-row">
+        <div class="ledger-date">2023</div>
+        <div class="ledger-content">
+          <h3>B.S. in Computer Science</h3>
+          <div class="ledger-org">Bachelor’s Degree in Computer Science</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section reveal" aria-labelledby="interests-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">II.</span> Research Portfolio</span>
+        <h2 id="interests-heading">Research Interests &amp; Focus</h2>
+      </div>
+    </div>
+    <div class="projects-grid">
+      <article class="project-cell">
+        <span class="project-tag">Intelligent Systems</span>
+        <h3>Artificial Intelligence &amp; Adaptive EdTech</h3>
+        <p>Applying intelligent and adaptive systems in education to personalize learning experiences and examine how AI transforms pedagogy.</p>
+      </article>
+      <article class="project-cell">
+        <span class="project-tag">Inclusive Technology</span>
+        <h3>Autism Spectrum Disorder (ASD) Support</h3>
+        <p>Exploring technology-driven approaches designed to strengthen communication, engagement, and learning outcomes for children with ASD.</p>
+      </article>
+      <article class="project-cell">
+        <span class="project-tag">Immersive Learning</span>
+        <h3>Virtual Reality (VR) Environments</h3>
+        <p>Designing safe, immersive, and interactive virtual environments that scaffold real-world learning and skill acquisition.</p>
+      </article>
+      <article class="project-cell">
+        <span class="project-tag">Human-Centered Design</span>
+        <h3>Human-Computer Interaction (HCI)</h3>
+        <p>Investigating accessible interaction paradigms that make educational technologies intuitive, engaging, and inclusive for diverse learners.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cv-section reveal" aria-labelledby="outreach-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">III.</span> Research &amp; Service</span>
+        <h2 id="outreach-heading">Research Contributions &amp; Community Outreach</h2>
+      </div>
+    </div>
+    <div class="two-col-matrix">
+      <div class="matrix-pane">
+        <h3>Academic Research</h3>
+        <ul class="clean-spec-list">
+          <li>Contributed to comparative academic research on the century-long evolution of educational technology and the role of Artificial Intelligence in transforming learning.</li>
+          <li>Investigates intelligent systems, immersive VR learning environments, and adaptive educational technologies tailored to inclusive learning settings.</li>
+        </ul>
+      </div>
+      <div class="matrix-pane">
+        <h3>Educational Volunteering &amp; Social Impact</h3>
+        <ul class="clean-spec-list">
+          <li>Participated in educational volunteering activities, including teaching and organizing interactive learning activities for children.</li>
+          <li>Committed to developing innovative and inclusive technological solutions that create meaningful social and educational impact.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section reveal" aria-labelledby="pubs-heading">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker"><span class="roman">IV.</span> Scholarly Record</span>
+        <h2 id="pubs-heading">Publications &amp; Manuscripts</h2>
+      </div>
+      <a href="publications.html" class="ed-btn-outline">Full Bibliography &rarr;</a>
+    </div>
+    <div class="pub-ledger">
+      {pubs.map((entry) => {
+        const p = entry.data;
+        const href = p.routeSection === 'external' ? p.publisherUrl : `${p.routeSection}/${p.slug}.html`;
+        return (
+          <article class="pub-row">
+            <div class="pub-side">
+              <span class="pub-yr">{p.year}</span>
+              <span class={`pub-badge ${badgeClass(p.category)}`}>{p.statusLabel}</span>
+            </div>
+            <div class="pub-body">
+              <h4><a href={href}>{p.title}</a></h4>
+              <p class="pub-contrib"><strong>Authors:</strong> {p.authors.join(', ')}</p>
+              <p class="pub-venue">{p.venue}{p.doi ? ` · DOI: ${p.doi}` : ''}</p>
+              <div class="pub-actions">
+                <a href={href} class="ed-action-btn">Abstract</a>
+                {p.pdf && <a href={p.pdf} target="_blank" rel="noopener noreferrer" class="ed-action-btn primary-action">PDF</a>}
+                {p.apa && <button type="button" class="ed-action-btn copy-btn" data-citation={p.apa}>APA</button>}
+                {p.bibtex && <button type="button" class="ed-action-btn copy-btn" data-citation={p.bibtex}>BibTeX</button>}
+                <button type="button" class="ed-action-btn copy-btn" data-citation={buildRIS(p)}>RIS</button>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+id: "aiman"
+name: "Aiman Iftikhar"
+altName: ""
+tier: "core"
+order: 3
+role: "Junior Research Member"
+institution: "Central China Normal University (CCNU)"
+program: "M.S. in Computer Science"
+location: "Wuhan, Hubei, China"
+email: ""
+orcid: ""
+scholar: ""
+github: ""
+linkedin: ""
+badges: ["M.S. Computer Science", "HCI & VR", "ASD Support"]
+photo: "images/Aiman.png"
+monogram: ""
+monogramStyle: ""
+focusAreas: "Artificial Intelligence · HCI · Virtual Reality · Educational Technology · ASD Support"
+profileUrl: "aiman.html"
+bioUrl: ""
+zhUrl: ""
+cvPdf: ""
+cvZhPdf: ""
+summary: "Master’s student in Computer Science at Central China Normal University (CCNU) researching AI, Human-Computer Interaction (HCI), Virtual Reality (VR), and adaptive educational technologies to improve learning and support children with Autism Spectrum Disorder (ASD)."
+---
