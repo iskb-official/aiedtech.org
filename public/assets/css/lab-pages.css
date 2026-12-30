@@ -1123,23 +1123,28 @@ a.log-row:hover h4 { color: var(--accent); }
 .dossier-top,
 .profile-head {
     display: grid;
-    grid-template-columns: 168px 1fr;
+    grid-template-columns: 176px 1fr;
+    align-items: center;
     border-bottom: 1px solid var(--rule);
 }
 .dossier-portrait,
 .profile-photo {
     display: block;
-    height: 210px;
+    width: 176px;
+    height: 176px;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
     border-right: 1px solid var(--rule);
     background: var(--surface-alt);
+    flex-shrink: 0;
 }
 .dossier-portrait img,
 .profile-photo img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top center;
+    object-position: 50% 18%;
     transition: transform 0.5s var(--ease-out);
 }
 .dossier-card:hover .dossier-portrait img,
@@ -2159,11 +2164,19 @@ a.badge-chip:hover {
     }
     .bench-cell:last-child, .tally-cell:last-child, .cv-meta-cell:last-child,
     .program-cell:last-child, .cv-archive-cell:last-child { border-bottom: none; }
-    .dossier-top, .profile-head { grid-template-columns: 1fr; }
+    .dossier-top, .profile-head {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
     .dossier-portrait, .profile-photo {
-        height: 240px;
-        border-right: none;
-        border-bottom: 1px solid var(--rule);
+        width: 200px;
+        height: 200px;
+        aspect-ratio: 1 / 1;
+        margin: 1.35rem auto 0;
+        border: 1px solid var(--rule);
+    }
+    .dossier-header, .profile-meta {
+        width: 100%;
     }
     .bio-gallery { grid-template-columns: 1fr; }
     .bib-search-box { min-width: 100%; flex: 1 1 100%; }
