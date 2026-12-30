@@ -33,6 +33,7 @@ export const GET: APIRoute = async () => {
         venueTag: p.venueTag,
         summary: p.summary,
         keywords: p.keywords.join(' '),
+        keywordsList: p.keywords,
         apa: p.apa,
         bibtex: p.bibtex,
       };
