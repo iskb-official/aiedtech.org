@@ -1,0 +1,83 @@
+---
+import BrandMark from '../components/BrandMark.astro';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>PDF Reader — AIEDTech Research Forum</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <script is:inline>(function(){try{if(localStorage.getItem("aiedtech-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/lab-core.css" />
+  <link rel="stylesheet" href="assets/css/lab-components.css" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+</head>
+<body class="reader-body">
+  <div id="reader-app" class="reader-app">
+    <header class="pdf-toolbar" role="banner">
+      <div class="pdf-toolbar-left">
+        <a href="publications.html" id="reader-back-btn" class="pdf-tool-btn reader-back-btn" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span class="pdf-btn-text-desktop">Back</span>
+        </a>
+        <a href="index.html" class="reader-brand-link" aria-label="AIEDTech Research Forum Home">
+          <BrandMark />
+        </a>
+        <button type="button" id="pdf-sidebar-toggle" class="pdf-tool-btn pdf-details-btn" aria-expanded="true" aria-controls="pdf-sidebar" title="Toggle publication details menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+          <span>Details</span>
+        </button>
+        <span class="pdf-doc-badge" id="pdf-doc-badge">PDF</span>
+        <span class="pdf-doc-title" id="lab-pdf-title">Document Reader</span>
+      </div>
+      <div class="pdf-toolbar-right">
+        <button type="button" id="reader-theme-toggle" class="pdf-tool-btn reader-theme-btn" aria-label="Toggle color theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="pdf-btn-text-desktop">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="pdf-dock" id="pdf-dock">
+      <div class="pdf-controls-group" aria-label="Page and zoom controls">
+        <button type="button" id="pdf-prev-page" class="pdf-ctrl-btn" aria-label="Previous page" title="Previous page">&lsaquo;</button>
+        <span id="pdf-page-indicator" class="pdf-page-indicator" aria-live="polite">&mdash; / &mdash;</span>
+        <button type="button" id="pdf-next-page" class="pdf-ctrl-btn" aria-label="Next page" title="Next page">&rsaquo;</button>
+        <span class="pdf-ctrl-sep" aria-hidden="true"></span>
+        <button type="button" id="pdf-zoom-out" class="pdf-ctrl-btn" aria-label="Zoom out" title="Zoom out">&minus;</button>
+        <button type="button" id="pdf-zoom-reset" class="pdf-ctrl-btn pdf-zoom-label" title="Fit to width">Fit</button>
+        <button type="button" id="pdf-zoom-in" class="pdf-ctrl-btn" aria-label="Zoom in" title="Zoom in">+</button>
+      </div>
+      <div class="pdf-toolbar-actions">
+        <a href="#" id="lab-pdf-download" download class="pdf-tool-btn primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+          <span class="pdf-btn-text-desktop">Download</span>
+        </a>
+        <a href="#" id="lab-pdf-newtab" target="_blank" rel="noopener noreferrer" class="pdf-tool-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+          <span class="pdf-btn-text-desktop">Raw PDF</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="pdf-workspace">
+      <aside id="pdf-sidebar" class="pdf-sidebar" aria-label="Publication Details"></aside>
+      <div id="pdf-sidebar-scrim" class="pdf-sidebar-scrim" aria-hidden="true"></div>
+      <main id="pdf-stage" class="pdf-stage">
+        <div id="pdf-status-banner" class="pdf-status-banner" role="status">Loading document&hellip;</div>
+        <div id="pdf-pages-container" class="pdf-pages-container"></div>
+        <div id="pdf-fallback-wrap" class="pdf-fallback-wrap" hidden></div>
+      </main>
+    </div>
+  </div>
+
+  <script is:inline src="assets/js/lab-reader.js" defer></script>
+</body>
+</html>
