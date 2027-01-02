@@ -11,6 +11,13 @@
 
     const STATIC_ITEMS = [
         {
+            type: "Upcoming Project • Solo Author",
+            title: "SocraticGuard: Dual-Axis Neuro-Symbolic Guardrail Runtime",
+            meta: "Md Shakib Hasan (solo) • OpenAI-compatible proxy & Python SDK • SymPy/Z3, AST sandbox, CEGTR & Audit Receipts",
+            keywords: "socraticguard guardrail tutor sympy z3 ast sandbox cegtr openai proxy sdk python upcoming shakib",
+            url: BASE + "papers/paper-socraticguard.html"
+        },
+        {
             type: "Framework",
             title: "Neuro-Symbolic Didactic Transposition (NSDT)",
             meta: "Four-phase architecture mapping expert knowledge to verifiable tutoring steps via State-Transform Graphs & FOL",

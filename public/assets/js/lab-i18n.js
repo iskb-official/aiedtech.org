@@ -363,6 +363,17 @@
         "Run Live Audit": "运行实时审计",
         "Browse Publications": "浏览论文",
         "Return to Home": "返回首页",
+        "Upcoming Project": "即将推出的项目",
+        "Upcoming Flagship Project": "即将推出的旗舰项目",
+        "Project Overview →": "查看项目详情 →",
+        "GitHub Repository ↗": "GitHub 代码仓库 ↗",
+        "Solo Author": "独立作者",
+        "Solo Author: Md Shakib Hasan": "独立作者：Md Shakib Hasan",
+        "Dual-Axis Neuro-Symbolic Guardrail & Counterexample-Guided Repair Runtime for Trustworthy AI Tutors": "面向可信 AI 辅导系统的双轴神经符号护栏与反例引导修复运行时",
+        "Tier-0 Deterministic Gate": "第 0 层确定性门控",
+        "Symbolic & Pedagogical": "符号验证与教学评估",
+        "CEGTR Targeted Repair": "CEGTR 定向修复",
+        "Verifiable Audit Receipts": "可验证审计回执",
         "Search Archive (⌘K)": "搜索档案 (⌘K)",
         "Verified Endpoints": "有效页面导航"
     };

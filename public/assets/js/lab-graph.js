@@ -37,6 +37,14 @@
             url: BASE + "news/ieir2026.html"
         },
         {
+            id: "socraticguard", kind: "framework", domain: "neuro", x: 375, y: 175, label: "SocraticGuard",
+            title: "SocraticGuard Runtime (Upcoming)",
+            typeLabel: "Upcoming Project • Solo Author: M. S. Hasan",
+            desc: "OpenAI-compatible proxy and Python SDK coupling SymPy/Z3 & AST sandbox verification with <5 ms pedagogical screening, CEGTR repair, and verifiable audit receipts.",
+            metrics: [{ val: "<5 ms", lbl: "Tier-0 Gate" }, { val: "CEGTR", lbl: "1–2 Hop Repair" }],
+            url: BASE + "papers/paper-socraticguard.html"
+        },
+        {
             id: "pinloop_fw", kind: "framework", domain: "pedagogy", x: 525, y: 165, label: "PinLoop",
             title: "Pedagogy-in-the-Loop Classifier",
             typeLabel: "Framework • Real-Time Tutor Audit",
@@ -169,10 +177,22 @@
         ["alm_fw", "p_alm"], ["alm_fw", "m_shap"], ["alm_fw", "p_emoai"],
         ["snn_fw", "p_eieai"], ["snn_fw", "m_shap"], ["snn_fw", "alm_fw"],
         ["m_policy", "p_policy"], ["m_policy", "pinloop_fw"], ["m_z3", "p_ieir"],
-        ["p_emoai", "m_policy"]
+        ["p_emoai", "m_policy"],
+        ["socraticguard", "z3guard"], ["socraticguard", "pinloop_fw"], ["socraticguard", "nsdt"],
+        ["socraticguard", "m_z3"], ["socraticguard", "m_policy"]
     ];
 
     const BLUEPRINTS = {
+        socraticguard: {
+            title: "SocraticGuard Runtime (Upcoming · Solo Author)",
+            desc: "Dual-axis OpenAI-compatible proxy and Python SDK intercepting AI tutor replies before they reach learners.",
+            stages: [
+                { id: "sg1", label: "01. Tier 0", sub: "<5 ms Gate", detail: "<strong>Deterministic Gate:</strong> Blocks direct final-answer reveals, full-code solutions, and answer-dump openings in under 5 ms." },
+                { id: "sg2", label: "02. Dual-Axis", sub: "SymPy/Z3 + AST", detail: "<strong>Symbolic &amp; Pedagogical Axes:</strong> Verifies math (SymPy/Z3) or Python (AST + isolated sandbox) alongside Pedagogy-in-the-Loop v2 criteria." },
+                { id: "sg3", label: "03. CEGTR", sub: "1–2 Hop Repair", detail: "<strong>Targeted Repair:</strong> Emits a DiagnosticCounterexample and runs 1–2 bounded repair hops with spoiler-free Socratic hint fallback." },
+                { id: "sg4", label: "04. Receipt", sub: "Audit + Gov.", detail: "<strong>Verifiable Audit Receipt:</strong> Outputs structured JSON governance receipts for socratic_strict, exam_prep, guided_discovery, and eu_cn_sg_transparent." }
+            ]
+        },
         nsdt: {
             title: "NSDT Four-Phase Didactic Pipeline",
             desc: "Click any stage to inspect how formal domain knowledge is transposed into verified, student-facing scaffolding.",
@@ -238,6 +258,7 @@
                 </div>
                 <div id="kg-bp-picker" class="bp-picker" style="display:none;">
                     <button type="button" class="kg-filter-btn active" data-bp="nsdt">NSDT 4-Phase</button>
+                    <button type="button" class="kg-filter-btn" data-bp="socraticguard">SocraticGuard Runtime</button>
                     <button type="button" class="kg-filter-btn" data-bp="pinloop">Pedagogy-in-the-Loop</button>
                     <button type="button" class="kg-filter-btn" data-bp="alm">Adaptive Lab Mentor</button>
                 </div>
