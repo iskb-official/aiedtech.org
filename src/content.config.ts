@@ -144,4 +144,29 @@ const faqs = defineCollection({
   }),
 });
 
-export const collections = { publications, team, milestones, faqs };
+const software = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/software' }),
+  schema: z.object({
+    id: z.string(),
+    order: yamlOrder,
+    kind: z
+      .enum(['software', 'skill'])
+      .nullish()
+      .transform((v) => v ?? 'software'),
+    name: yamlString,
+    tagline: yamlString,
+    version: yamlString,
+    releaseDate: yamlString,
+    platform: yamlString,
+    license: yamlString,
+    author: yamlString,
+    repoUrl: yamlString,
+    releaseUrl: yamlString,
+    releaseLabel: yamlString,
+    summary: yamlString,
+    highlights: yamlStringArray,
+    tags: yamlStringArray,
+  }),
+});
+
+export const collections = { publications, team, milestones, faqs, software };

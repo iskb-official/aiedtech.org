@@ -188,7 +188,7 @@
             <section id="aiedtech-sandbox-section" class="lab-section" aria-labelledby="sandbox-heading">
                 <div class="ed-section-head">
                     <div>
-                        <span class="ed-kicker"><span class="roman">V.</span> Interactive Laboratory</span>
+                        <span class="ed-kicker"><span class="roman">VI.</span> Interactive Laboratory</span>
                         <h2 id="sandbox-heading">Live Methodological Sandboxes</h2>
                     </div>
                     <p class="ed-section-note">Simplified client-side demonstrations of our published evaluation classifier, symbolic guardrail, and IoT fault diagnostics.</p>

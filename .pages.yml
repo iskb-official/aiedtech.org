@@ -238,3 +238,42 @@ content:
       - { name: question, label: Question, type: string, required: true }
       - { name: defaultOpen, label: Expanded by default?, type: boolean, default: false }
       - { name: body, label: Answer (Markdown), type: rich-text }
+
+  - name: software
+    label: Open-Source Software & Skills
+    type: collection
+    path: src/content/software
+    format: yaml-frontmatter
+    filename: "{fields.id}.md"
+    view:
+      fields: [name, kind, version, platform, license]
+      primary: name
+      sort: [order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: id, label: Short ID (unique), type: string, required: true, description: "e.g., researchpulse, lumaedge, pulseeq, scholaroutreach" }
+      - { name: order, label: Display Order (smaller = higher), type: number, default: 1 }
+      - name: kind
+        label: Release Type
+        type: select
+        required: true
+        default: software
+        options:
+          values:
+            - { value: software, label: "Open-Source Software" }
+            - { value: skill, label: "Cross-Agent AI Skill" }
+      - { name: name, label: Project Name, type: string, required: true }
+      - { name: tagline, label: Short Tagline, type: string, required: true }
+      - { name: version, label: Version Badge, type: string, required: true, description: "e.g., v1.2.1 or Swift 6 · Source" }
+      - { name: releaseDate, label: Release Date Label, type: string, required: true, description: "e.g., DEC 2026" }
+      - { name: platform, label: Platform / Runtime, type: string, required: true }
+      - { name: license, label: License (SPDX), type: string, required: true, description: "e.g., MIT, AGPL-3.0" }
+      - { name: author, label: Author, type: string, default: "Md Shakib Hasan" }
+      - { name: repoUrl, label: GitHub Repository URL, type: string, required: true }
+      - { name: releaseUrl, label: Latest Release URL (optional), type: string }
+      - { name: releaseLabel, label: Release Button Label (optional), type: string, description: "e.g., Release v1.2.1 (DMG / Py)" }
+      - { name: summary, label: Concise Description, type: text, required: true }
+      - { name: highlights, label: Key Technical Highlights, type: string, list: true }
+      - { name: tags, label: Stack / Compatible Agents Tags, type: string, list: true }

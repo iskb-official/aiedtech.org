@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  roman?: string;
+  sectionId?: string;
+  headingId?: string;
+}
+
+const {
+  roman = 'V.',
+  sectionId = 'open-source',
+  headingId = 'oss-heading',
+} = Astro.props;
+
+const allSoftware = (await getCollection('software')).sort((a, b) => a.data.order - b.data.order);
+const softwares = allSoftware.filter((item) => item.data.kind === 'software');
+const skills = allSoftware.filter((item) => item.data.kind === 'skill');
+
+function pad2(n: number): string {
+  return n < 10 ? `0${n}` : `${n}`;
+}
+---
+<section id={sectionId} class="lab-section reveal" aria-labelledby={headingId}>
+  <div class="ed-section-head">
+    <div>
+      <span class="ed-kicker"><span class="roman">{roman}</span> Open-Source Releases</span>
+      <h2 id={headingId}>Released Open-Source Software &amp; Agent Skills</h2>
+    </div>
+    <a href="https://github.com/iskb-official" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub Profile &nearr;</a>
+  </div>
+
+  <div class="oss-shell">
+    <div class="oss-summary-bar">
+      <span><span class="masthead-dot"></span><strong>OPEN-SOURCE CATALOG</strong> · GITHUB.COM/ISKB-OFFICIAL</span>
+      <span class="oss-summary-count">{pad2(softwares.length)} Released Software · {pad2(skills.length)} {skills.length === 1 ? 'Agent Skill' : 'Agent Skills'}</span>
+    </div>
+
+    <div class="oss-software-grid">
+      {softwares.map((entry, idx) => {
+        const s = entry.data;
+        const primaryUrl = s.releaseUrl || s.repoUrl;
+        const primaryLabel = s.releaseUrl && s.releaseLabel ? `${s.releaseLabel} ↗` : 'README & Setup ↗';
+        return (
+          <article class="oss-card">
+            <div>
+              <div class="oss-card-top">
+                <span class="oss-code">SOFTWARE {pad2(idx + 1)}</span>
+                <span class="oss-version-pill">{s.version} · {s.license}</span>
+              </div>
+              <h3>
+                <a href={s.repoUrl} target="_blank" rel="noopener noreferrer">{s.name}</a>
+              </h3>
+              <p class="oss-tagline">{s.tagline}</p>
+              <p class="oss-platform">{s.platform} · {s.releaseDate}</p>
+              <p class="oss-summary">{s.summary}</p>
+              {s.highlights.length > 0 && (
+                <ul class="oss-highlights">
+                  {s.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div>
+              {s.tags.length > 0 && (
+                <div class="oss-tags">
+                  {s.tags.map((t) => (
+                    <span class="oss-tag">{t}</span>
+                  ))}
+                </div>
+              )}
+              <div class="oss-card-actions">
+                <a href={primaryUrl} target="_blank" rel="noopener noreferrer" class="ed-action-btn primary-action">{primaryLabel}</a>
+                <a href={s.repoUrl} target="_blank" rel="noopener noreferrer" class="ed-action-btn">GitHub Repo &nearr;</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    {skills.map((entry, idx) => {
+      const k = entry.data;
+      const primaryUrl = k.releaseUrl || k.repoUrl;
+      const primaryLabel = k.releaseUrl && k.releaseLabel ? `${k.releaseLabel} ↗` : 'README & Setup ↗';
+      return (
+        <article class="oss-skill-feature" aria-label={`Released Agent Skill: ${k.name}`}>
+          <div class="oss-skill-main">
+            <div>
+              <div class="oss-skill-kicker">
+                <span class="masthead-dot"></span>
+                <span>AGENT SKILL {pad2(idx + 1)}</span>
+                <span>·</span>
+                <span>{k.version}</span>
+                <span>·</span>
+                <span>{k.license}</span>
+                <span>·</span>
+                <span>{k.releaseDate}</span>
+              </div>
+              <h3>
+                <a href={k.repoUrl} target="_blank" rel="noopener noreferrer">{k.name}</a>
+              </h3>
+              <p class="oss-tagline">{k.tagline}</p>
+              <p class="oss-summary">{k.summary}</p>
+              {k.highlights.length > 0 && (
+                <ul class="oss-highlights">
+                  {k.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div class="oss-card-actions oss-skill-actions">
+              <a href={primaryUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">{primaryLabel}</a>
+              <a href={k.repoUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub Repository &nearr;</a>
+            </div>
+          </div>
+
+          <aside class="oss-skill-rail" aria-label="Compatible AI Coding Agents">
+            <div>
+              <div class="oss-rail-title">Compatible AI Coding Agents (6+)</div>
+              <div class="oss-agent-grid">
+                {k.tags.map((agent) => (
+                  <div class="oss-agent-cell">{agent}</div>
+                ))}
+              </div>
+            </div>
+            <div class="oss-skill-specs">
+              <strong>Target Scholarships &amp; Runtime</strong>
+              <span>CSC · DAAD · MEXT · Erasmus Mundus · MSCA · GKS · Fulbright · Zero-Dep Python CLI</span>
+            </div>
+          </aside>
+        </article>
+      );
+    })}
+  </div>
+</section>

@@ -375,7 +375,15 @@
         "CEGTR Targeted Repair": "CEGTR 定向修复",
         "Verifiable Audit Receipts": "可验证审计回执",
         "Search Archive (⌘K)": "搜索档案 (⌘K)",
-        "Verified Endpoints": "有效页面导航"
+        "Verified Endpoints": "有效页面导航",
+        "Open-Source Releases": "开源发布",
+        "Released Open-Source Software & Agent Skills": "已发布的开源软件与智能体技能",
+        "GitHub Profile ↗": "GitHub 主页 ↗",
+        "OPEN-SOURCE CATALOG": "开源目录",
+        "GitHub Repo ↗": "GitHub 仓库 ↗",
+        "README & Setup ↗": "说明与安装 ↗",
+        "Compatible AI Coding Agents (6+)": "兼容的 AI 编程智能体（6+）",
+        "Target Scholarships & Runtime": "覆盖奖学金与运行环境"
     };
 
     // Placeholder / attribute dictionary
@@ -413,7 +421,11 @@
         [/^Available PDFs \((\d+)\)$/, "可用 PDF 文档 ($1)"],
         [/^RECORD · (.+)$/, "记录编号 · $1"],
         [/^REC · (.+)$/, "编号 · $1"],
-        [/^DOI: (.+)$/, "DOI：$1"]
+        [/^DOI: (.+)$/, "DOI：$1"],
+        [/^(\d+)\s+Released Software\s+·\s+(\d+)\s+Agent Skills?$/i, "$1 款开源软件 · $2 项智能体技能"],
+        [/^SOFTWARE\s+(\d+)$/i, "开源软件 $1"],
+        [/^AGENT SKILL\s+(\d+)$/i, "智能体技能 $1"],
+        [/^Release\s+(v[\d.]+)(\s+\(.*\))?(\s*↗)?$/i, "发布版本 $1$2$3"]
     ];
 
     // Hero schematic captions (interactive SVG)

@@ -18,6 +18,34 @@
             url: BASE + "papers/paper-socraticguard.html"
         },
         {
+            type: "Open-Source Software • Swift 6",
+            title: "ResearchPulse — Academic Research Pipeline Tracker",
+            meta: "macOS 14+ Swift 6 / SwiftUI • Metadata-only GitHub sync, BYOK Gemini/DeepSeek & Chromium MV3 extension (MIT)",
+            keywords: "researchpulse open-source software macos swift swiftui manuscript tracker github sync mv3 chrome extension gemini deepseek",
+            url: "https://github.com/iskb-official/ResearchPulse"
+        },
+        {
+            type: "Open-Source Software • v1.2.1",
+            title: "LumaEdge — Screen-Sync & Ambient ARGB Controller",
+            meta: "macOS (Apple Silicon & Intel) & Python • 5–60 FPS ScreenCaptureKit, FFT sound sync & USB CDC LEDs (MIT)",
+            keywords: "lumaedge open-source software macos dmg argb led screen sync screencapturekit python audio usb cdc",
+            url: "https://github.com/iskb-official/lumaedge"
+        },
+        {
+            type: "Open-Source Software • v1.0.1",
+            title: "PulseEQ — System Audio Equalizer for Apple Silicon macOS",
+            meta: "macOS 14.2+ • CoreAudio Process Tap + DfxDsp 32-bit float engine, 10–31 band EQ & 31 presets (AGPL-3.0)",
+            keywords: "pulseeq open-source software macos apple silicon audio equalizer eq dsp coreaudio process tap fxsound dmg",
+            url: "https://github.com/iskb-official/PulseEQ"
+        },
+        {
+            type: "Agent Skill • v1.0.0",
+            title: "ScholarOutreach — Cross-Agent AI Skill for Graduate Outreach",
+            meta: "Claude Code, Codex, Antigravity, Cursor, Gemini CLI, OpenCode • CSC, DAAD, MEXT, Erasmus Mundus, GKS & Fulbright (MIT)",
+            keywords: "scholaroutreach skill agent skills claude code codex antigravity cursor gemini cli opencode phd masters scholarship csc daad mext erasmus gks fulbright open-source",
+            url: "https://github.com/iskb-official/ScholarOutreach"
+        },
+        {
             type: "Framework",
             title: "Neuro-Symbolic Didactic Transposition (NSDT)",
             meta: "Four-phase architecture mapping expert knowledge to verifiable tutoring steps via State-Transform Graphs & FOL",
@@ -217,7 +245,12 @@
             } else if (e.key === "Enter") {
                 e.preventDefault();
                 if (filteredItems[selectedIndex]) {
-                    window.location.href = filteredItems[selectedIndex].url;
+                    const targetUrl = filteredItems[selectedIndex].url;
+                    if (/^https?:\/\//i.test(targetUrl)) {
+                        window.open(targetUrl, "_blank", "noopener,noreferrer");
+                    } else {
+                        window.location.href = targetUrl;
+                    }
                 }
             } else if (e.key === "Escape") {
                 closePalette();
@@ -247,13 +280,15 @@
         }
         container.innerHTML = filteredItems.map(function (item, idx) {
             const sel = idx === selectedIndex ? " selected" : "";
+            const isExt = /^https?:\/\//i.test(item.url);
+            const extAttrs = isExt ? ` target="_blank" rel="noopener noreferrer"` : "";
             return `
                 <div class="cmd-item${sel}" data-url="${escapeHtml(item.url)}" data-idx="${idx}">
                     <div class="cmd-item-type">${escapeHtml(item.type)}</div>
                     <div class="cmd-item-title">${escapeHtml(item.title)}</div>
                     <div class="cmd-item-meta">${escapeHtml(item.meta)}</div>
                     <div class="cmd-item-actions">
-                        <a href="${escapeHtml(item.url)}" class="cmd-mini-btn">Open</a>
+                        <a href="${escapeHtml(item.url)}"${extAttrs} class="cmd-mini-btn">Open${isExt ? " ↗" : ""}</a>
                         ${item.pdf ? `<a href="${escapeHtml(item.pdf)}" target="_blank" rel="noopener noreferrer" class="cmd-mini-btn">PDF</a>` : ""}
                         ${item.bibtex ? `<button type="button" class="cmd-mini-btn" data-copy-type="bibtex" data-idx="${idx}">BibTeX</button>` : ""}
                         ${item.apa ? `<button type="button" class="cmd-mini-btn" data-copy-type="apa" data-idx="${idx}">APA</button>` : ""}
@@ -266,7 +301,12 @@
         container.querySelectorAll(".cmd-item").forEach(function (el) {
             el.addEventListener("click", function (e) {
                 if (e.target.closest("button") || e.target.closest("a")) return;
-                window.location.href = el.getAttribute("data-url");
+                const targetUrl = el.getAttribute("data-url");
+                if (/^https?:\/\//i.test(targetUrl)) {
+                    window.open(targetUrl, "_blank", "noopener,noreferrer");
+                } else {
+                    window.location.href = targetUrl;
+                }
             });
         });
 

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import OpenSourceShowcase from '../components/OpenSourceShowcase.astro';
 
 const pubs = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
 
@@ -124,10 +125,12 @@ function pad2(n: number): string {
     </div>
   </section>
 
+  <OpenSourceShowcase roman="II." sectionId="open-source" headingId="pub-oss-heading" />
+
   <section class="lab-section reveal" aria-labelledby="bib-heading">
     <div class="ed-section-head">
       <div>
-        <span class="ed-kicker"><span class="roman">II.</span> Complete Record</span>
+        <span class="ed-kicker"><span class="roman">III.</span> Complete Record</span>
         <h2 id="bib-heading">Indexed Bibliography &amp; Analytics</h2>
       </div>
       <p class="ed-section-note">Filter by venue track or search by title, author, or DOI. Export any record as APA, BibTeX, or RIS.</p>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationPlate from '../components/PublicationPlate.astro';
+import OpenSourceShowcase from '../components/OpenSourceShowcase.astro';
 
 const allPubs = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
 const allMilestones = (await getCollection('milestones')).sort((a, b) => a.data.order - b.data.order);
@@ -327,6 +328,9 @@ const orgJsonLd = {
     </div>
   </section>
 
+  <!-- V. Released Open-Source Software & Agent Skills -->
+  <OpenSourceShowcase roman="V." sectionId="open-source" headingId="home-oss-heading" />
+
   <!-- VI. Live Methodological Sandboxes (mounted via lab-sandbox.js) -->
   <div id="lab-sandbox-mount"></div>
 
@@ -334,7 +338,7 @@ const orgJsonLd = {
   <section class="lab-section reveal" aria-labelledby="mandate-heading">
     <div class="ed-section-head">
       <div>
-        <span class="ed-kicker"><span class="roman">VI.</span> Laboratory Mandate</span>
+        <span class="ed-kicker"><span class="roman">VII.</span> Laboratory Mandate</span>
         <h2 id="mandate-heading">Trustworthy Infrastructure for Accountable Classrooms</h2>
       </div>
       <p class="ed-section-note">Reproducible computational stack engineered for local edge deployment and student privacy.</p>
